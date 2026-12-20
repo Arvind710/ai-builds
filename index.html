@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI builds · Arvind Chaudhary</title>
+<meta name="description" content="Every AI project Arvind Chaudhary has built: live apps, prototypes, demo videos and code.">
+<meta property="og:title" content="All my AI builds: Live apps, Prototypes, Demo Videos">
+<meta property="og:description" content="9 AI projects with a live app, a demo or the code for each.">
+<meta property="og:image" content="og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Projects: edit this array. To add a deck later, set deck: "https://..." ===== */
+</style>
+<script>
+const SECTIONS = [
+  { title: "AI agents and pipelines", projects: [
+    { name: "App Review Pulse", icon: "◎", cover: "#E7F3F8", ink: "#1F6C9F",
+      line: "Reads every new Groww app review each week and emails the team a one-page pulse.",
+      tags: [["AI agent","blue"],["Agentic workflow","purple"]],
+      app: "https://groww-app-review-analyst-agent.streamlit.app", sleeps: true,
+      demo: "https://arvind710.github.io/app-review-agent/demo/demo.mp4",
+      code: "https://github.com/Arvind710/app-review-agent", deck: "" },
+    { name: "OAuth Guide", icon: "⚿", cover: "#FBECDD", ink: "#C4642A",
+      line: "Shows developers the whole path to an approved OAuth app, with every step, wait and blocker.",
+      tags: [["AI agent","blue"],["0→1 product","orange"]],
+      app: "https://oauth-guide-hub.vercel.app",
+      demo: "https://oauth-guide-hub.vercel.app/demo.mp4",
+      code: "https://github.com/Arvind710/oauth-guide", deck: "" },
+    { name: "Google Workspace MCP Server", icon: "⌘", cover: "#F6F3F9", ink: "#7A4FA6",
+      line: "Gives any AI agent safe tools to write Google Docs and draft Gmail replies.",
+      tags: [["MCP","purple"],["Tool calling","gray"]],
+      app: "", demo: "",
+      code: "https://github.com/Arvind710/google-workspace-mcp-server", deck: "" },
+  ]},
+  { title: "AI user research", projects: [
+    { name: "Myntra Discovery Engine", icon: "♡", cover: "#FAECEC", ink: "#B54B6A",
+      line: "Reads 12,002 public posts to find why shoppers don't buy what they wishlist.",
+      tags: [["RAG","green"],["LLM evals","blue"]],
+      app: "https://myntra-discovery-engine-p62azqwfs4r93yn2rx7qgx.streamlit.app", sleeps: true,
+      demo: "https://arvind710.github.io/myntra-discovery-engine/demo.mp4",
+      code: "https://github.com/Arvind710/myntra-discovery-engine",
+      extra: ["Eval log", "https://docs.google.com/document/d/1DlFn8SZKXkO3-aLUaMntAUFgSdI3tg_PeOpqqC4J42U/edit?usp=sharing"], deck: "" },
+    { name: "Google Photos Discovery Engine", icon: "✦", cover: "#EDF3EC", ink: "#3C7A4E",
+      line: "Reads 31,235 public posts to find where people fail to find a half-remembered photo.",
+      tags: [["AI research","green"],["Data analysis","gray"]],
+      app: "https://g-photos-discovery-engine.streamlit.app", sleeps: true, demo: "",
+      code: "https://github.com/Arvind710/google-photos-discovery-engine", deck: "" },
+  ]},
+  { title: "AI prototypes", projects: [
+    { name: "Pinpoint for Google Photos", icon: "⌖", cover: "#E7F3F8", ink: "#1F6C9F",
+      line: "Helps people find a photo they only half remember, on the first try.",
+      tags: [["Prototype","orange"],["A/B test","blue"]],
+      app: "https://google-photos-pinpoint.vercel.app",
+      demo: "https://arvind710.github.io/google-photos-mvp/Docs/demo/demo.mp4",
+      code: "https://github.com/Arvind710/google-photos-mvp", deck: "" },
+    { name: "Fabric Match for Myntra", icon: "◫", cover: "#FAECEC", ink: "#B54B6A",
+      line: "Tells shoppers how a fabric compares with clothes they already bought and kept.",
+      tags: [["Prototype","orange"],["E-commerce","gray"]],
+      app: "https://myntra-fabric-mvp.vercel.app",
+      demo: "https://myntra-fabric-mvp.vercel.app/demo.mp4",
+      code: "https://github.com/Arvind710/Myntra-Fabric-feel-mvp", deck: "" },
+  ]},
+  { title: "Smaller builds", projects: [
+    { name: "Restaurant Recommender", icon: "◔", cover: "#FBF3DB", ink: "#9A7419",
+      line: "Recommends restaurants in Bangalore with AI.",
+      tags: [["LLM app","blue"]],
+      app: "https://restro-recommendations.vercel.app", demo: "",
+      code: "https://github.com/Arvind710/restro-recommendations", deck: "" },
+    { name: "Mutual Fund FAQ Assistant", icon: "₹", cover: "#EDF3EC", ink: "#3C7A4E",
+      line: "Answers mutual fund questions with facts only, never investment advice.",
+      tags: [["RAG","green"],["Chatbot","gray"]],
+      app: "", demo: "",
+      code: "https://github.com/Arvind710/RAG-Chatbot", deck: "" },
+  ]},
+];
+</script>
+<style>
+:root{--bg:#FFFFFF;--text:#37352F;--muted:#787774;--line:#E9E9E7;--hover:#F7F7F5;
+  --blue:#E7F3F8;--blue-t:#1F6C9F;--green:#EDF3EC;--green-t:#3C7A4E;--orange:#FBECDD;--orange-t:#C4642A;--purple:#F6F3F9;--purple-t:#7A4FA6;--gray:#F1F1EF;--gray-t:#5F5E5B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:16px/1.5 Inter,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.cover{height:190px;background:linear-gradient(120deg,#E7F3F8 0%,#F6F3F9 45%,#FBECDD 100%);position:relative;overflow:hidden}
+.cover::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(55,53,47,.08) 1px,transparent 1px);background-size:18px 18px}
+main{max-width:1000px;margin:0 auto;padding:0 32px 96px}
+.icon{width:78px;height:78px;margin-top:-40px;position:relative;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(15,15,15,.08);display:grid;place-items:center;font-size:38px;color:#37352F}
+h1{font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-size:44px;font-weight:700;letter-spacing:-.5px;margin:20px 0 6px}
+.sub{color:var(--muted);font-size:17px}
+.callout{display:flex;gap:12px;background:#F1F1EF;border-radius:6px;padding:16px 18px;margin:26px 0 8px;font-size:15px}
+.callout b{font-weight:600}
+section{margin-top:40px}
+h2{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--text);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:16px}
+h2 .tri{font-size:11px;color:var(--muted)}
+h2 .n{color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{min-width:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:background .15s,box-shadow .15s}
+.card:hover{background:var(--hover);box-shadow:0 4px 14px rgba(15,15,15,.06)}
+.cv{height:96px;display:grid;place-items:center;font-size:40px;font-family:ui-serif,Georgia,serif}
+.bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.nm{font-weight:600;font-size:16px;line-height:1.3}
+.ln{font-size:14px;color:var(--muted);line-height:1.45;flex:1}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12px;padding:1px 7px;border-radius:4px;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
+.lk{font-size:13px;font-weight:500;padding:4px 9px;border-radius:5px;border:1px solid var(--line);color:var(--text);text-decoration:none;background:#fff;display:inline-flex;align-items:center;gap:5px}
+a.lk:hover{background:#EFEFED}
+a.lk:focus-visible{outline:2px solid #2383E2;outline-offset:2px}
+.lk.off{color:#B4B3AF;background:transparent;border-style:dashed}
+.note{font-size:12px;color:var(--muted)}
+footer{margin-top:56px;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}main{padding:0 18px 64px}h1{font-size:34px}.cover{height:130px}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="cover" aria-hidden="true"></div>
+<main>
+  <div class="icon" aria-hidden="true">◆</div>
+  <h1>All my AI builds</h1>
+  <p class="sub">Live apps, prototypes and demo videos by Arvind Chaudhary, Associate Product Manager.</p>
+  <div class="callout"><span aria-hidden="true">💡</span><span>Every project has a <b>live app</b>, a <b>demo video</b> or the <b>code</b>. A short deck for each is coming soon.</span></div>
+  <div id="sections"></div>
+  <footer><a href="https://nextleap.app/portfolio/arvind-chaudhary" target="_blank" rel="noopener">Portfolio</a> · <a href="https://github.com/Arvind710" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/arvindchaudhary7" target="_blank" rel="noopener">LinkedIn</a></footer>
+</main>
+<script>
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const link = (label, url, note) => url
+  ? `<a class="lk" href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>${note ? `<span class="note">${note}</span>` : ""}`
+  : `<span class="lk off">${label} · soon</span>`;
+document.getElementById("sections").innerHTML = SECTIONS.map(s => `
+  <section>
+    <h2><span class="tri" aria-hidden="true">▼</span>${esc(s.title)} <span class="n">${s.projects.length}</span></h2>
+    <div class="grid">${s.projects.map(p => `
+      <article class="card">
+        <div class="cv" style="background:${p.cover};color:${p.ink}" aria-hidden="true">${p.icon}</div>
+        <div class="bd">
+          <div class="nm">${esc(p.name)}</div>
+          <p class="ln">${esc(p.line)}</p>
+          <div class="pills">${p.tags.map(([t,c]) => `<span class="pill" style="background:var(--${c});color:var(--${c}-t)">${esc(t)}</span>`).join("")}</div>
+          <div class="links">
+            ${p.app ? link("App", p.app) : ""}
+            ${p.demo ? link("Demo", p.demo) : ""}
+            ${link("Code", p.code)}
+            ${p.extra ? link(p.extra[0], p.extra[1]) : ""}
+            ${link("Deck", p.deck)}
+          </div>
+          ${p.sleeps ? `<span class="note">The app may take about 40 seconds to wake up.</span>` : ""}
+        </div>
+      </article>`).join("")}
+    </div>
+  </section>`).join("");
+</script>
+</body>
+</html>
