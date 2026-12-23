@@ -734,8 +734,7 @@ function render(key) {
 }
 
 function choose(key) {
-  try { localStorage.setItem("view", key); } catch (e) {}
-  history.replaceState(null, "", "?for=" + key);
+  history.replaceState(null, "", key === "pm" ? location.pathname : "?for=" + key);
   render(key);
 }
 
@@ -743,9 +742,8 @@ document.getElementById("views").innerHTML = Object.entries(VIEWS).map(([k, v]) 
   `<button type="button" data-v="${k}" aria-pressed="false" aria-label="${v.hint}" data-tip="${v.label}">${v.icon}</button>`).join("");
 document.getElementById("views").addEventListener("click", e => { const b = e.target.closest("button"); if (b) choose(b.dataset.v); });
 
-/* A link such as ?for=engineer opens that view. Otherwise the visitor's last choice, else Product. */
-let start = new URLSearchParams(location.search).get("for");
-if (!VIEWS[start]) { try { start = localStorage.getItem("view"); } catch (e) {} }
+/* Always opens on Product. Only a link such as ?for=engineer opens Technical. */
+const start = new URLSearchParams(location.search).get("for");
 render(VIEWS[start] ? start : "pm");
 </script>
 <aside class="connect" id="connect" role="dialog" aria-labelledby="cn-h" aria-hidden="true">
