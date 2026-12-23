@@ -220,7 +220,7 @@ const STAGES = [
 ];
 /* Each step: { id (project in P), sub: the problem it solves and exactly how. No project numbers here. } */
 const PRODUCTS = [
-  { key: "myntra", name: "Myntra", study: "https://assets.nextleap.app/submissions/NLMyntra-947e2d65-232e-4357-a09d-a0a3d38cdf48.pdf", logo: "logos/myntra.svg", q: "Why don't shoppers buy what they wishlist?", steps: {
+  { key: "myntra", name: "Myntra", study: "https://assets.nextleap.app/submissions/NLMyntra-9a3e3254-5af8-41f9-b39f-b863efc382e1.pdf", logo: "logos/myntra.svg", q: "Why don't shoppers buy what they wishlist?", steps: {
       discover: [{ id: "myntra-engine", sub: "Collects public posts and app reviews, and has an LLM tag each one. It finds where shoppers drop off, who is stuck, and which purchase barriers to fix first, then hands over hypotheses, a survey and an interview guide." },
                  { id: "analyst", sub: "Answers questions about the research from the study's data only, cites a source for every claim, and says no when the data can't answer." }],
       research: [{ id: "survey", sub: "Asks personalised, branching questions and automatically turns every answer into a findings report. The survey and its analysis were built in code with an AI coding agent." }],
@@ -228,9 +228,9 @@ const PRODUCTS = [
   { key: "groww", name: "Groww", tag: "Independent build", logo: "logos/groww.png", q: "What's breaking for users this week?", steps: {
       monitor: [{ id: "app-review", sub: "Every Monday, an AI agent reads the week's app reviews, flags what's breaking and sends a one-page brief via Google Docs and Gmail, so issues surface before they hit the numbers. A dashboard tracks each issue over time." },
                 { id: "mcp", sub: "Lets AI agents write Google Docs and draft emails, with sending switched off, so nothing goes out without a person. It delivers the weekly brief above." }] } },
-  { key: "oauth", name: "OAuth Guide", logo: "logos/oauth.svg", tag: "Developer tool", study: "https://assets.nextleap.app/submissions/OAuth_Guide_Deck-ab92a897-1d7e-477d-a58b-9d117489c945.pdf", q: "How long will getting this app's OAuth access approved take?", steps: {
+  { key: "oauth", name: "OAuth Guide", logo: "logos/oauth.svg", tag: "Developer tool", study: "https://assets.nextleap.app/submissions/OAuthGuideDeck-23fa2e29-6b57-4927-9ffb-d00a0bbf720c.pdf", q: "How long will getting this app's OAuth access approved take?", steps: {
       build: [{ id: "oauth", sub: "Type any app's name and get its OAuth approval path: every step and wait, who does it (you, your coding agent or the guide), and a source for every fact." }] } },
-  { key: "google-photos", name: "Google Photos", study: "https://assets.nextleap.app/submissions/NL_GooglePhotos-464e6131-d047-46af-b863-e33920f4c779.pdf", logo: "logos/google-photos.svg", q: "Why is a half-remembered photo so hard to find?", steps: {
+  { key: "google-photos", name: "Google Photos", study: "https://assets.nextleap.app/submissions/NL_GooglePhotos-1629d91c-b03e-44e0-b9c8-35b2ad4e292d.pdf", logo: "logos/google-photos.svg", q: "Why is a half-remembered photo so hard to find?", steps: {
       discover: [{ id: "photos-engine", sub: "Collects public posts from forums, app stores and social sites, and has an LLM pull out real attempts to find a half-remembered photo. It finds the step where searches fail and ranks what to fix first." }],
       prototype: [{ id: "pinpoint", sub: "Helps people find a half-remembered photo on the first try: as they type, AI suggests the one detail that narrows the results." }],
       test: [{ id: "ab-test", sub: "Real people try today's search and Pinpoint. Success targets were set before the first session, and every tap is logged and scored on a results dashboard." }] } },
