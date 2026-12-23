@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Myntra shopper survey · try the branching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15161A;--card:#1E2026;--line:#2C2F37;--text:#ECECEC;--muted:#9AA0AA;--faint:#6B717C;--acc:#C7A6EE;--accbg:rgba(199,166,238,.14);--end:#F2705F;--skip:#4A4E58;--ok:#8FD3A6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:15px/1.5 Inter,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1180px;margin:0 auto;padding:34px 24px 60px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1{font-size:28px;line-height:1.2;font-weight:700;margin-top:8px}
+.sub{color:var(--muted);margin-top:6px;max-width:760px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-width:0;gap:22px;margin-top:22px;align-items:start}
+
+/* flowchart */
+.flow{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.flow h2,.sim h2{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:12px}
+.lane{display:flex;align-items:center;gap:10px;position:relative}
+.lane + .lane{margin-top:14px}
+.lane + .lane::before{content:"";position:absolute;left:22px;top:-14px;height:14px;border-left:2px solid var(--line)}
+.node{flex:none;min-width:0;max-width:330px;border:1px solid var(--line);border-radius:10px;padding:7px 11px;background:#23262D;font-size:13px;line-height:1.35;transition:all .25s}
+.node b{font-size:11px;color:var(--faint);margin-right:6px;font-weight:600}
+.node.dec{border-style:dashed}
+.node em{font-style:normal;color:var(--acc)}
+.side{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.side::before{content:"";width:22px;border-top:2px dashed var(--line)}
+.end{border:1px solid rgba(242,112,95,.5);color:var(--end);border-radius:999px;padding:2px 10px;font-weight:600;font-size:12px;transition:all .25s}
+.fan{display:flex;flex-wrap:wrap;gap:5px;margin-left:36px;margin-top:8px}
+.fan span{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted);transition:all .25s}
+.note{font-size:11.5px;color:var(--faint);margin-left:8px}
+.node.on{border-color:var(--acc);background:var(--accbg)}
+.node.now{border-color:var(--acc);box-shadow:0 0 0 3px rgba(199,166,238,.25)}
+.node.skip{opacity:.38;text-decoration:line-through}
+.fan span.on{border-color:var(--acc);color:var(--acc);background:var(--accbg);font-weight:600}
+.end.on{background:rgba(242,112,95,.15);box-shadow:0 0 0 3px rgba(242,112,95,.2)}
+
+/* simulator */
+.sim{position:sticky;top:18px}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.prog{height:4px;border-radius:2px;background:#2A2D35;overflow:hidden;margin-bottom:16px}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.qid{font-size:12px;color:var(--faint);font-weight:600}
+.qt{font-size:18px;font-weight:600;line-height:1.35;margin-top:4px}
+.qt mark{background:var(--accbg);color:var(--acc);border-radius:4px;padding:0 4px}
+.help{font-size:13px;color:var(--muted);margin-top:6px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.opt{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:14px;line-height:1.35}
+.opt:hover{border-color:#4A4F5A}
+.opt[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mrow{border-top:1px solid var(--line);padding-top:9px;margin-top:9px;font-size:13.5px}
+.mrow .seg{display:flex;gap:5px;margin-top:6px}
+.mrow .seg .opt{padding:4px 10px;font-size:12.5px}
+input[type=text]{width:100%;margin-top:14px;background:#15161A;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:10px 12px;font:inherit}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:10px}
+.btn{all:unset;cursor:pointer;background:var(--acc);color:#1A1424;font-weight:600;font-size:14px;border-radius:9px;padding:8px 16px}
+.btn[disabled]{opacity:.4;cursor:default}
+.ghost{all:unset;cursor:pointer;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.endscr{border:1px solid rgba(242,112,95,.4);border-radius:12px;padding:14px;margin-top:12px;color:#F6B0A6;font-size:14px}
+.path{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-height:260px;overflow:auto}
+.path li{list-style:none;font-size:12.5px;color:#D5D7DC;padding:4px 0;border-bottom:1px solid #262930}
+.path li:last-child{border:0}
+.path li b{color:var(--faint);font-weight:600;margin-right:6px}
+.path li.skipped{color:var(--faint);font-style:italic}
+.path li.endl{color:var(--end)}
+.demo{font-size:12px;color:var(--faint);margin-top:10px}
+@media (max-width:920px){.layout{grid-template-columns:1fr}.sim{position:static;order:-1}}
+@media (max-width:600px){main{padding:24px 14px 48px}.lane{flex-wrap:wrap}.node{max-width:100%;flex:1 1 auto}.note{margin-left:0;flex-basis:100%}.fan{margin-left:0}.flow{padding:14px}h1{font-size:24px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Myntra · shopper survey</div>
+  <h1>Try the survey's branching yourself</h1>
+  <p class="sub">Answer as a shopper would. The map shows the path you take, which questions are skipped, and where the survey would end early. Your saved item and your main doubt get written into later questions. Nothing you answer is saved or sent.</p>
+  <div class="legend"><span><i style="background:var(--accbg);border:1px solid var(--acc)"></i>On your path</span><span><i style="background:#23262D;border:1px solid var(--line);opacity:.4"></i>Skipped</span><span><i style="border:1px dashed var(--line)"></i>Decision point</span><span><i style="border:1px solid var(--end)"></i>Survey ends early</span></div>
+
+  <div class="layout">
+    <section class="flow" aria-label="Survey map">
+      <h2>Survey map</h2>
+      <div class="lane"><div class="node dec" data-q="Q1"><b>Q1</b>Do you save items to your Myntra wishlist?</div><div class="side">no<span class="end" data-end="A">End A</span></div></div>
+      <div class="lane"><div class="node" data-q="Q2"><b>Q2</b>Where do you usually get stuck?</div><span class="note">recorded, never routes</span></div>
+      <div class="lane"><div class="node" data-q="Q4"><b>Q4</b>How often can't you decide on a saved item?</div></div>
+      <div class="lane"><div class="node" data-q="Q5"><b>Q5</b>Describe <em>one item</em> you couldn't decide on</div><span class="note">written into later questions</span></div>
+      <div class="lane"><div class="node" data-q="Q6"><b>Q6</b>Roughly when was this?</div></div>
+      <div class="lane"><div class="node" data-q="Q7"><b>Q7</b>How much did each of 6 doubts weigh on you?</div></div>
+      <div class="lane"><div class="node dec" data-q="Q8"><b>Q8</b>Which <em>one doubt</em> would you clear first?</div></div>
+      <div class="fan" id="fan"></div>
+      <div class="lane"><div class="node" data-q="Q9"><b>Q9</b>Cleared, would you have ordered <em data-p="item">[your item]</em> that day?</div></div>
+      <div class="lane"><div class="node dec" data-q="Q10"><b>Q10</b>Which part of <em data-p="doubt">[your doubt]</em> was the problem?</div><div class="side">size out of stock<span class="end" data-end="D">End D</span></div></div>
+      <div class="lane"><span class="note" style="margin-left:36px">6 versions, one per doubt</span></div>
+      <div class="lane"><div class="node dec" data-q="Q11"><b>Q11</b>What did you actually do about it?</div><span class="note">27 versions, one per Q10 answer</span></div>
+      <div class="lane"><div class="node" data-q="Q12"><b>Q12</b>Did any of that give you the answer?</div><span class="note">skipped if you tried nothing</span></div>
+      <div class="lane"><div class="node" data-q="Q13"><b>Q13</b>After that answer, did you go back to <em data-p="item">[your item]</em>?</div><span class="note">only if it helped</span></div>
+      <div class="lane"><div class="node" data-q="Q14"><b>Q14</b>How much time did it take?</div></div>
+      <div class="lane"><div class="node" data-q="Q15"><b>Q15</b>What happened to the item?</div></div>
+      <div class="lane"><div class="node" data-q="Q16"><b>Q16</b>How did it feel? (up to two)</div></div>
+      <div class="lane"><div class="node" data-q="Q17"><b>Q17</b>Email, for a follow-up interview</div></div>
+      <div class="lane"><div class="node" data-q="Q18"><b>Q18</b>Up for a 20-minute chat? (optional)</div></div>
+    </section>
+
+    <section class="sim" aria-label="Survey simulator">
+      <h2>Your path</h2>
+      <div class="phone" id="phone" aria-live="polite"></div>
+      <ul class="path" id="path"></ul>
+      <p class="demo">A demo of the real questionnaire. Answers stay in this page and disappear when you leave.</p>
+    </section>
+  </div>
+</main>
+<script>
+const SURVEY = {
+  "questions": [
+    {
+      "id": "Q1",
+      "type": "single",
+      "text": "Do you save items to your wishlist on Myntra?",
+      "options": [
+        {
+          "label": "Yes, regularly",
+          "value": "yes_regularly"
+        },
+        {
+          "label": "Yes, occasionally",
+          "value": "yes_occasionally"
+        },
+        {
+          "label": "I use Myntra but never save items",
+          "exit": "A",
+          "value": "never_saves"
+        },
+        {
+          "label": "I don't use Myntra",
+          "exit": "A",
+          "value": "not_myntra"
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "type": "single",
+      "text": "Buying something you've saved takes a few steps — which one do you get stuck at most?",
+      "options": [
+        {
+          "label": "Opening the wishlist again — I forget I ever saved it, or I don't know where the wishlist is",
+          "tag": "A",
+          "value": "A"
+        },
+        {
+          "label": "Finding the item in there — I can't spot it, or the old stuff is buried at the bottom",
+          "tag": "B",
+          "value": "B"
+        },
+        {
+          "label": "Adding it to my bag — I open it, look at it, and still leave it there",
+          "tag": "C",
+          "value": "C"
+        },
+        {
+          "label": "Placing the order — payment fails, my pincode isn't served, the final cost surprises me, or terms show up late",
+          "tag": "D",
+          "value": "D"
+        },
+        {
+          "label": "None of these — I usually do buy what I save",
+          "value": "none"
+        }
+      ],
+      "routes": false
+    },
+    {
+      "id": "Q4",
+      "type": "single",
+      "text": "How often does that happen — you want something, you go back to it more than once, and you still <b>can't<\/b> decide?",
+      "options": [
+        {
+          "label": "Often — there are usually a few of these sitting in my wishlist",
+          "value": "often"
+        },
+        {
+          "label": "Every so often",
+          "value": "sometimes"
+        },
+        {
+          "label": "Rarely",
+          "value": "rarely"
+        },
+        {
+          "label": "It's only happened once that I can think of",
+          "value": "once"
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "type": "text",
+      "text": "Bring to mind the <b>most recent<\/b> time this happened. How would you describe that item?",
+      "helper": "No need for the exact product name — just enough that you'll know which one you mean when it comes up later.",
+      "examples": "black formal shoes · that oversized tee from H&M · a thin gold bracelet · rust co-ord set · white chunky sneakers"
+    },
+    {
+      "id": "Q6",
+      "type": "single",
+      "text": "Roughly when was this?",
+      "options": [
+        {
+          "label": "In the last week",
+          "value": "lt_1w"
+        },
+        {
+          "label": "1–4 weeks ago",
+          "value": "1_4w"
+        },
+        {
+          "label": "1–3 months ago",
+          "value": "1_3m"
+        },
+        {
+          "label": "More than 3 months ago",
+          "value": "gt_3m"
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "type": "matrix",
+      "text": "Here are the six kinds of uncertainty people usually have when deciding whether to buy something. While you were going back and forth about <b>[item]<\/b>, how much did each one hold you back?",
+      "helper": "On a phone, turn it sideways — this one is wider than the rest.",
+      "scale": [
+        {
+          "value": 0,
+          "label": "Not at all"
+        },
+        {
+          "value": 1,
+          "label": "A bit"
+        },
+        {
+          "value": 2,
+          "label": "A lot"
+        }
+      ],
+      "rows": [
+        {
+          "code": "L0",
+          "label": "Whether I still wanted it",
+          "gloss": "Had my taste moved on, was it still in trend, could I still remember why I'd saved it"
+        },
+        {
+          "code": "L1",
+          "label": "Whether the real thing matches the photos",
+          "gloss": "Fabric and feel, the actual colour, how well made it is, whether the seller and product are genuine"
+        },
+        {
+          "code": "L2",
+          "label": "Whether it would work for me",
+          "gloss": "Which size to order, how it'd sit on my body, whether the style would suit me, whether it's right for the occasion, whether I'd have anything to wear it with"
+        },
+        {
+          "code": "L3",
+          "label": "Whether it was the best choice",
+          "gloss": "Compared with other things in my wishlist, and compared with what's available elsewhere — other sites, other brands, shops"
+        },
+        {
+          "code": "L4",
+          "label": "Whether it was worth the money",
+          "gloss": "Whether the quality justified the price, whether the price had changed, whether it was cheaper elsewhere, whether I wanted to spend that much"
+        },
+        {
+          "code": "L5",
+          "label": "Whether I was ready to order it that day",
+          "gloss": "Wanting someone's opinion first, needing to check with someone, the hassle if it turned out wrong, or just no reason to do it right then"
+        }
+      ],
+      "randomiseRows": true
+    },
+    {
+      "id": "Q8",
+      "type": "single",
+      "text": "If you could have just one of these uncertainties cleared up, which would it be?",
+      "helper": "Pick one — and assume it's an answer you'd fully trust.",
+      "options": [
+        {
+          "label": "Whether I still wanted it — taste, trend, why I saved it",
+          "code": "L0",
+          "value": "L0"
+        },
+        {
+          "label": "Whether the real thing matches the photos — fabric, colour, quality, authenticity",
+          "code": "L1",
+          "value": "L1"
+        },
+        {
+          "label": "Whether it would work for me — size, fit, style, occasion, what I'd wear it with",
+          "code": "L2",
+          "value": "L2"
+        },
+        {
+          "label": "Whether it was the best choice — versus my other saves, versus what's elsewhere",
+          "code": "L3",
+          "value": "L3"
+        },
+        {
+          "label": "Whether it was worth the money — quality for price, price changes, cheaper options",
+          "code": "L4",
+          "value": "L4"
+        },
+        {
+          "label": "Whether I was ready to order it — someone's opinion, checking with someone, return hassle, no reason that day",
+          "code": "L5",
+          "value": "L5"
+        }
+      ]
+    },
+    {
+      "id": "Q9",
+      "type": "single",
+      "text": "If that one uncertainty had been completely cleared up, would you have ordered <b>[item]<\/b> that same day?",
+      "options": [
+        {
+          "label": "Yes, I'd have ordered it",
+          "value": "yes"
+        },
+        {
+          "label": "No — something else would still have stopped me",
+          "value": "no"
+        },
+        {
+          "label": "Not sure",
+          "value": "unsure"
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "type": "single",
+      "text": "You said “<b>[their Q8 choice]<\/b>” was the uncertainty you'd most want cleared up. Which part of it was the problem?",
+      "branchOn": "Q8",
+      "blocks": {
+        "L0": {
+          "head": "IF Q8 = L0 · whether I still wanted it",
+          "options": [
+            {
+              "label": "I'd forgotten what I was looking for when I saved it",
+              "code": "S1a",
+              "value": "S1a"
+            },
+            {
+              "label": "I still liked it, but not as much as when I saved it",
+              "code": "S1b",
+              "value": "S1b"
+            },
+            {
+              "label": "I'd seen it so many times it had stopped feeling exciting",
+              "code": "S1c",
+              "value": "S1c"
+            },
+            {
+              "label": "I'd started wondering whether it was still in trend",
+              "code": "S1d",
+              "value": "S1d"
+            }
+          ]
+        },
+        "L1": {
+          "head": "IF Q8 = L1 · whether the real thing matches the photos",
+          "options": [
+            {
+              "label": "I couldn't tell what the fabric would feel like — thickness, stretch, softness",
+              "code": "S2a",
+              "value": "S2a"
+            },
+            {
+              "label": "I wasn't sure the colour would look the same in real life",
+              "code": "S2b",
+              "value": "S2b"
+            },
+            {
+              "label": "I couldn't judge how well made it was — stitching, buttons, finishing",
+              "code": "S2c",
+              "value": "S2c"
+            },
+            {
+              "label": "I suspected the photos were styled or edited to flatter it",
+              "code": "S2d",
+              "value": "S2d"
+            },
+            {
+              "label": "I wasn't sure the seller was genuine or the product was authentic",
+              "code": "S3",
+              "value": "S3"
+            }
+          ]
+        },
+        "L2": {
+          "head": "IF Q8 = L2 · whether it would work for me",
+          "options": [
+            {
+              "label": "I didn't know which size to order in that brand",
+              "code": "S4a",
+              "value": "S4a"
+            },
+            {
+              "label": "I knew my size, but wasn't sure it would sit right on my body shape",
+              "code": "S4b",
+              "value": "S4b"
+            },
+            {
+              "label": "Even if it fit, I wasn't sure the style would suit me",
+              "code": "S5",
+              "value": "S5"
+            },
+            {
+              "label": "I wasn't sure it was right for the occasion I had in mind",
+              "code": "S6",
+              "value": "S6"
+            },
+            {
+              "label": "I wasn't sure I owned anything to wear it with",
+              "code": "S7a",
+              "value": "S7a"
+            },
+            {
+              "label": "I suspected I already owned something very similar",
+              "code": "S7b",
+              "value": "S7b"
+            }
+          ]
+        },
+        "L3": {
+          "head": "IF Q8 = L3 · whether it was the best choice",
+          "options": [
+            {
+              "label": "I had other similar things saved and couldn't choose between them",
+              "code": "S8a",
+              "value": "S8a"
+            },
+            {
+              "label": "The descriptions were too different across brands to compare properly",
+              "code": "S8b",
+              "value": "S8b"
+            },
+            {
+              "label": "I felt I hadn't looked around enough on Myntra yet",
+              "code": "S9a",
+              "value": "S9a"
+            },
+            {
+              "label": "I'd seen something similar elsewhere and couldn't tell which was better",
+              "code": "S9b",
+              "value": "S9b"
+            }
+          ]
+        },
+        "L4": {
+          "head": "IF Q8 = L4 · whether it was worth the money",
+          "options": [
+            {
+              "label": "I couldn't tell whether the quality matched what it cost",
+              "code": "S10",
+              "value": "S10"
+            },
+            {
+              "label": "The price had gone up since I saved it",
+              "code": "S11a",
+              "value": "S11a"
+            },
+            {
+              "label": "I'd seen the same or similar cheaper elsewhere",
+              "code": "S11b",
+              "value": "S11b"
+            },
+            {
+              "label": "It was simply more than I wanted to spend on that kind of thing",
+              "code": "S11c",
+              "value": "S11c"
+            }
+          ]
+        },
+        "L5": {
+          "head": "IF Q8 = L5 · whether I was ready to order it",
+          "options": [
+            {
+              "label": "I was worried about the effort of returning it if it turned out wrong",
+              "code": "S12",
+              "value": "S12"
+            },
+            {
+              "label": "I wanted someone's opinion before ordering",
+              "code": "S13a",
+              "value": "S13a"
+            },
+            {
+              "label": "I needed to check with whoever I share money with",
+              "code": "S13b",
+              "value": "S13b"
+            },
+            {
+              "label": "There was no reason to order that day rather than later",
+              "code": "S14",
+              "value": "S14"
+            },
+            {
+              "label": "My size wasn't actually in stock",
+              "code": "S15",
+              "exit": "D",
+              "value": "S15"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q11",
+      "type": "multi",
+      "text": "Which of these did you actually do about <b>[item]<\/b>? Tick everything you did, even if it didn't help.",
+      "branchOn": "Q10",
+      "blocks": {
+        "S1a": {
+          "head": "IF Q10 = S1a · forgotten what I was looking for",
+          "options": [
+            {
+              "label": "Scrolled through my wishlist to see what else I'd saved around the same time",
+              "value": "S1a_1"
+            },
+            {
+              "label": "Tried to remember what I'd been shopping for that day",
+              "value": "S1a_2"
+            },
+            {
+              "label": "Checked my recently viewed items or search history",
+              "value": "S1a_3"
+            },
+            {
+              "label": "Looked at my past orders to work out what I'd been after",
+              "value": "S1a_4"
+            },
+            {
+              "label": "Looked at the rest of that category to jog my memory",
+              "value": "S1a_5"
+            },
+            {
+              "label": "Asked myself whether I'd still go looking for it today",
+              "value": "S1a_6"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S1a_null",
+              "null": true
+            }
+          ]
+        },
+        "S1b": {
+          "head": "IF Q10 = S1b · liked it less than when I saved it",
+          "options": [
+            {
+              "label": "Deliberately left it a while to see whether the feeling came back",
+              "value": "S1b_1"
+            },
+            {
+              "label": "Browsed new arrivals to see whether something else appealed more",
+              "value": "S1b_2"
+            },
+            {
+              "label": "Looked at it alongside my other saves to see if it still stood out",
+              "value": "S1b_3"
+            },
+            {
+              "label": "Pictured myself wearing it to something coming up",
+              "value": "S1b_4"
+            },
+            {
+              "label": "Cleared other things out of my wishlist to see if it survived the cut",
+              "value": "S1b_5"
+            },
+            {
+              "label": "Asked someone whether they still liked it",
+              "value": "S1b_6"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S1b_null",
+              "null": true
+            }
+          ]
+        },
+        "S1c": {
+          "head": "IF Q10 = S1c · seen it so often it stopped feeling exciting",
+          "options": [
+            {
+              "label": "Removed it from my wishlist and re-added it later",
+              "value": "S1c_1"
+            },
+            {
+              "label": "Stopped opening the wishlist for a while on purpose",
+              "value": "S1c_2"
+            },
+            {
+              "label": "Looked at fresh options in the same category to compare the feeling",
+              "value": "S1c_3"
+            },
+            {
+              "label": "Looked at it on someone else — a photo, a video, a friend",
+              "value": "S1c_4"
+            },
+            {
+              "label": "Tried to remember what made me save it in the first place",
+              "value": "S1c_5"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S1c_null",
+              "null": true
+            }
+          ]
+        },
+        "S1d": {
+          "head": "IF Q10 = S1d · wondering whether it was still in trend",
+          "options": [
+            {
+              "label": "Looked at what's new in that category on Myntra",
+              "value": "S1d_1"
+            },
+            {
+              "label": "Checked whether it was still being featured or promoted",
+              "value": "S1d_2"
+            },
+            {
+              "label": "Looked at Instagram or Pinterest to see whether people still wear it",
+              "value": "S1d_3"
+            },
+            {
+              "label": "Watched fashion content about what's current",
+              "value": "S1d_4"
+            },
+            {
+              "label": "Checked how recent the reviews were",
+              "value": "S1d_5"
+            },
+            {
+              "label": "Checked how long the item had been listed",
+              "value": "S1d_6"
+            },
+            {
+              "label": "Asked a friend whether it still looked current",
+              "value": "S1d_7"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S1d_null",
+              "null": true
+            }
+          ]
+        },
+        "S2a": {
+          "head": "IF Q10 = S2a · couldn't tell what the fabric would feel like",
+          "options": [
+            {
+              "label": "Read the fabric composition and care instructions",
+              "value": "S2a_1"
+            },
+            {
+              "label": "Zoomed into the photos to look at the weave or the way it falls",
+              "value": "S2a_2"
+            },
+            {
+              "label": "Read reviews looking for comments about the material",
+              "value": "S2a_3"
+            },
+            {
+              "label": "Looked at buyer photos to judge thickness or drape",
+              "value": "S2a_4"
+            },
+            {
+              "label": "Watched a haul or unboxing video of the item or brand",
+              "value": "S2a_5"
+            },
+            {
+              "label": "Searched what that fabric name actually feels like",
+              "value": "S2a_6"
+            },
+            {
+              "label": "Compared it against something I own in the same fabric",
+              "value": "S2a_7"
+            },
+            {
+              "label": "Went to a shop to feel that fabric in person",
+              "value": "S2a_8"
+            },
+            {
+              "label": "Ordered it planning to return it if the fabric was off",
+              "value": "S2a_9"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S2a_null",
+              "null": true
+            }
+          ]
+        },
+        "S2b": {
+          "head": "IF Q10 = S2b · wasn't sure about the colour",
+          "options": [
+            {
+              "label": "Compared the shade across all the listing photos",
+              "value": "S2b_1"
+            },
+            {
+              "label": "Looked at photos other buyers had uploaded",
+              "value": "S2b_2"
+            },
+            {
+              "label": "Read reviews for comments about colour accuracy",
+              "value": "S2b_3"
+            },
+            {
+              "label": "Looked at the same colour on another site or the brand's own page",
+              "value": "S2b_4"
+            },
+            {
+              "label": "Checked it on a different screen, or in daylight",
+              "value": "S2b_5"
+            },
+            {
+              "label": "Looked for a video of the item",
+              "value": "S2b_6"
+            },
+            {
+              "label": "Asked someone who owns it",
+              "value": "S2b_7"
+            },
+            {
+              "label": "Ordered it planning to return it if the colour was off",
+              "value": "S2b_8"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S2b_null",
+              "null": true
+            }
+          ]
+        },
+        "S2c": {
+          "head": "IF Q10 = S2c · couldn't judge how well made it was",
+          "options": [
+            {
+              "label": "Zoomed into photos of the stitching, buttons or hems",
+              "value": "S2c_1"
+            },
+            {
+              "label": "Read reviews looking for complaints about quality",
+              "value": "S2c_2"
+            },
+            {
+              "label": "Looked at buyer photos taken after wearing or washing",
+              "value": "S2c_3"
+            },
+            {
+              "label": "Looked up the brand's reputation online",
+              "value": "S2c_4"
+            },
+            {
+              "label": "Searched Reddit or a community for opinions on the brand",
+              "value": "S2c_5"
+            },
+            {
+              "label": "Compared it against something I own from the same brand",
+              "value": "S2c_6"
+            },
+            {
+              "label": "Wondered whether the price was too low for the quality claimed",
+              "value": "S2c_7"
+            },
+            {
+              "label": "Went to a shop to inspect that brand's make",
+              "value": "S2c_8"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S2c_null",
+              "null": true
+            }
+          ]
+        },
+        "S2d": {
+          "head": "IF Q10 = S2d · suspected the photos were styled or edited",
+          "options": [
+            {
+              "label": "Looked at buyer photos instead of the listing photos",
+              "value": "S2d_1"
+            },
+            {
+              "label": "Looked for a video of it moving on a person",
+              "value": "S2d_2"
+            },
+            {
+              "label": "Read reviews for comments like \"not as pictured\"",
+              "value": "S2d_3"
+            },
+            {
+              "label": "Compared the listing photos against the brand's own website",
+              "value": "S2d_4"
+            },
+            {
+              "label": "Looked for the item on Instagram or in a haul video",
+              "value": "S2d_5"
+            },
+            {
+              "label": "Looked closely at whether the model's garment was pinned or clipped",
+              "value": "S2d_6"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S2d_null",
+              "null": true
+            }
+          ]
+        },
+        "S3": {
+          "head": "IF Q10 = S3 · wasn't sure the seller or product was genuine",
+          "options": [
+            {
+              "label": "Checked the \"sold by\" seller name and rating",
+              "value": "S3_1"
+            },
+            {
+              "label": "Read reviews for complaints about fakes or wrong items",
+              "value": "S3_2"
+            },
+            {
+              "label": "Compared the listing against the brand's own website",
+              "value": "S3_3"
+            },
+            {
+              "label": "Wondered whether the price was suspiciously low",
+              "value": "S3_4"
+            },
+            {
+              "label": "Searched the seller's name online",
+              "value": "S3_5"
+            },
+            {
+              "label": "Asked in a group or community about that seller",
+              "value": "S3_6"
+            },
+            {
+              "label": "Looked for the same item on a site I trust more",
+              "value": "S3_7"
+            },
+            {
+              "label": "Read the return policy in case it turned up fake",
+              "value": "S3_8"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S3_null",
+              "null": true
+            }
+          ]
+        },
+        "S4a": {
+          "head": "IF Q10 = S4a · didn't know which size to order",
+          "options": [
+            {
+              "label": "Checked the size chart",
+              "value": "S4a_1"
+            },
+            {
+              "label": "Used Myntra's size suggestion",
+              "value": "S4a_2"
+            },
+            {
+              "label": "Read reviews specifically for sizing comments",
+              "value": "S4a_3"
+            },
+            {
+              "label": "Measured something I already own and compared",
+              "value": "S4a_4"
+            },
+            {
+              "label": "Checked what size I'd ordered from that brand before",
+              "value": "S4a_5"
+            },
+            {
+              "label": "Looked at buyer photos where they'd mentioned their height and size",
+              "value": "S4a_6"
+            },
+            {
+              "label": "Checked the brand's own size guide",
+              "value": "S4a_7"
+            },
+            {
+              "label": "Asked someone who owns that brand",
+              "value": "S4a_8"
+            },
+            {
+              "label": "Ordered two sizes planning to return one",
+              "value": "S4a_9"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S4a_null",
+              "null": true
+            }
+          ]
+        },
+        "S4b": {
+          "head": "IF Q10 = S4b · wasn't sure it'd sit right on my body shape",
+          "options": [
+            {
+              "label": "Looked at buyer photos of people with a similar build",
+              "value": "S4b_1"
+            },
+            {
+              "label": "Watched a try-on video",
+              "value": "S4b_2"
+            },
+            {
+              "label": "Read reviews from people who'd mentioned their body type",
+              "value": "S4b_3"
+            },
+            {
+              "label": "Compared the cut against something I own that fits me well",
+              "value": "S4b_4"
+            },
+            {
+              "label": "Checked the garment measurements rather than the size label",
+              "value": "S4b_5"
+            },
+            {
+              "label": "Compared how it fell on the model versus on a real buyer",
+              "value": "S4b_6"
+            },
+            {
+              "label": "Asked someone with a similar build",
+              "value": "S4b_7"
+            },
+            {
+              "label": "Ordered it planning to return it if it didn't sit right",
+              "value": "S4b_8"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S4b_null",
+              "null": true
+            }
+          ]
+        },
+        "S5": {
+          "head": "IF Q10 = S5 · wasn't sure the style would suit me",
+          "options": [
+            {
+              "label": "Looked at buyer photos to see it on real people",
+              "value": "S5_1"
+            },
+            {
+              "label": "Looked for someone with my colouring or build wearing it",
+              "value": "S5_2"
+            },
+            {
+              "label": "Watched a try-on or styling video",
+              "value": "S5_3"
+            },
+            {
+              "label": "Sent it to a friend, partner or family member for their opinion",
+              "value": "S5_4"
+            },
+            {
+              "label": "Posted it somewhere to get opinions",
+              "value": "S5_5"
+            },
+            {
+              "label": "Held a similar colour or shape up against myself",
+              "value": "S5_6"
+            },
+            {
+              "label": "Looked back at photos of myself in something similar",
+              "value": "S5_7"
+            },
+            {
+              "label": "Tried something similar on in a shop",
+              "value": "S5_8"
+            },
+            {
+              "label": "Ordered it planning to return it if it didn't suit me",
+              "value": "S5_9"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S5_null",
+              "null": true
+            }
+          ]
+        },
+        "S6": {
+          "head": "IF Q10 = S6 · wasn't sure it was right for the occasion",
+          "options": [
+            {
+              "label": "Looked at how it was styled in the listing photos",
+              "value": "S6_1"
+            },
+            {
+              "label": "Searched for outfit ideas for that occasion",
+              "value": "S6_2"
+            },
+            {
+              "label": "Looked at what other people wore to similar events",
+              "value": "S6_3"
+            },
+            {
+              "label": "Compared it against what I'd normally wear to that kind of thing",
+              "value": "S6_4"
+            },
+            {
+              "label": "Checked the dress code, or asked the host",
+              "value": "S6_5"
+            },
+            {
+              "label": "Asked someone else going to the same event",
+              "value": "S6_6"
+            },
+            {
+              "label": "Looked for it in an occasion-wear edit or collection on Myntra",
+              "value": "S6_7"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S6_null",
+              "null": true
+            }
+          ]
+        },
+        "S7a": {
+          "head": "IF Q10 = S7a · wasn't sure I owned anything to wear it with",
+          "options": [
+            {
+              "label": "Went through my wardrobe to check",
+              "value": "S7a_1"
+            },
+            {
+              "label": "Put outfits together in my head",
+              "value": "S7a_2"
+            },
+            {
+              "label": "Looked at how it was styled in the listing photos",
+              "value": "S7a_3"
+            },
+            {
+              "label": "Searched for outfit ideas featuring something similar",
+              "value": "S7a_4"
+            },
+            {
+              "label": "Looked at what Myntra suggested pairing it with",
+              "value": "S7a_5"
+            },
+            {
+              "label": "Worked out whether I'd need to buy something else to go with it",
+              "value": "S7a_6"
+            },
+            {
+              "label": "Asked someone to help me think of combinations",
+              "value": "S7a_7"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S7a_null",
+              "null": true
+            }
+          ]
+        },
+        "S7b": {
+          "head": "IF Q10 = S7b · suspected I already owned something similar",
+          "options": [
+            {
+              "label": "Went through my wardrobe to check",
+              "value": "S7b_1"
+            },
+            {
+              "label": "Looked at photos of my own clothes",
+              "value": "S7b_2"
+            },
+            {
+              "label": "Checked my past orders on Myntra",
+              "value": "S7b_3"
+            },
+            {
+              "label": "Held it up mentally against a specific thing I own",
+              "value": "S7b_4"
+            },
+            {
+              "label": "Asked someone whether I already had one",
+              "value": "S7b_5"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S7b_null",
+              "null": true
+            }
+          ]
+        },
+        "S8a": {
+          "head": "IF Q10 = S8a · couldn't choose between similar saved items",
+          "options": [
+            {
+              "label": "Opened each saved option one after another",
+              "value": "S8a_1"
+            },
+            {
+              "label": "Screenshotted them so I could see them together",
+              "value": "S8a_2"
+            },
+            {
+              "label": "Wrote out or thought through the pros and cons",
+              "value": "S8a_3"
+            },
+            {
+              "label": "Compared their prices",
+              "value": "S8a_4"
+            },
+            {
+              "label": "Compared their reviews",
+              "value": "S8a_5"
+            },
+            {
+              "label": "Removed the weaker ones from my wishlist",
+              "value": "S8a_6"
+            },
+            {
+              "label": "Asked someone to help me pick",
+              "value": "S8a_7"
+            },
+            {
+              "label": "Posted the options somewhere for votes",
+              "value": "S8a_8"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S8a_null",
+              "null": true
+            }
+          ]
+        },
+        "S8b": {
+          "head": "IF Q10 = S8b · descriptions too different across brands to compare",
+          "options": [
+            {
+              "label": "Compared the product detail sections side by side",
+              "value": "S8b_1"
+            },
+            {
+              "label": "Compared the size charts and garment measurements",
+              "value": "S8b_2"
+            },
+            {
+              "label": "Compared the fabric compositions",
+              "value": "S8b_3"
+            },
+            {
+              "label": "Read reviews of each to fill in what the listings didn't say",
+              "value": "S8b_4"
+            },
+            {
+              "label": "Looked at each brand's own website for fuller detail",
+              "value": "S8b_5"
+            },
+            {
+              "label": "Gave up comparing properly and went on gut feel",
+              "value": "S8b_6"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S8b_null",
+              "null": true
+            }
+          ]
+        },
+        "S9a": {
+          "head": "IF Q10 = S9a · felt I hadn't looked around enough on Myntra",
+          "options": [
+            {
+              "label": "Searched more within the same category",
+              "value": "S9a_1"
+            },
+            {
+              "label": "Used filters to see the full range",
+              "value": "S9a_2"
+            },
+            {
+              "label": "Sorted by popularity or rating to check I hadn't missed anything",
+              "value": "S9a_3"
+            },
+            {
+              "label": "Browsed that brand's full collection",
+              "value": "S9a_4"
+            },
+            {
+              "label": "Went through the \"similar items\" suggestions",
+              "value": "S9a_5"
+            },
+            {
+              "label": "Set myself a limit and made myself stop looking",
+              "value": "S9a_6"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S9a_null",
+              "null": true
+            }
+          ]
+        },
+        "S9b": {
+          "head": "IF Q10 = S9b · saw something similar elsewhere, couldn't tell which was better",
+          "options": [
+            {
+              "label": "Compared the two listings side by side",
+              "value": "S9b_1"
+            },
+            {
+              "label": "Compared the prices across the sites",
+              "value": "S9b_2"
+            },
+            {
+              "label": "Compared the reviews across the sites",
+              "value": "S9b_3"
+            },
+            {
+              "label": "Checked which had the better return policy",
+              "value": "S9b_4"
+            },
+            {
+              "label": "Checked which would deliver sooner",
+              "value": "S9b_5"
+            },
+            {
+              "label": "Checked the brand's own website as a tiebreaker",
+              "value": "S9b_6"
+            },
+            {
+              "label": "Asked someone which they'd pick",
+              "value": "S9b_7"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S9b_null",
+              "null": true
+            }
+          ]
+        },
+        "S10": {
+          "head": "IF Q10 = S10 · couldn't tell if the quality matched the price",
+          "options": [
+            {
+              "label": "Read reviews to see whether people felt it was worth it",
+              "value": "S10_1"
+            },
+            {
+              "label": "Looked at similar items to see what's normal at that price",
+              "value": "S10_2"
+            },
+            {
+              "label": "Read the fabric and construction details closely",
+              "value": "S10_3"
+            },
+            {
+              "label": "Compared it against what I've paid for similar things before",
+              "value": "S10_4"
+            },
+            {
+              "label": "Looked up whether the brand is generally good value",
+              "value": "S10_5"
+            },
+            {
+              "label": "Checked whether the discount made the original price believable",
+              "value": "S10_6"
+            },
+            {
+              "label": "Asked someone whether it was worth that much",
+              "value": "S10_7"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S10_null",
+              "null": true
+            }
+          ]
+        },
+        "S11a": {
+          "head": "IF Q10 = S11a · the price had gone up since I saved it",
+          "options": [
+            {
+              "label": "Checked what it had cost when I saved it",
+              "value": "S11a_1"
+            },
+            {
+              "label": "Waited to see whether it would come back down",
+              "value": "S11a_2"
+            },
+            {
+              "label": "Checked the price on another site to see which was right",
+              "value": "S11a_3"
+            },
+            {
+              "label": "Looked for a coupon or bank offer to close the gap",
+              "value": "S11a_4"
+            },
+            {
+              "label": "Checked whether a sale was coming up",
+              "value": "S11a_5"
+            },
+            {
+              "label": "Talked myself into the higher price being fine",
+              "value": "S11a_6"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S11a_null",
+              "null": true
+            }
+          ]
+        },
+        "S11b": {
+          "head": "IF Q10 = S11b · saw it cheaper elsewhere",
+          "options": [
+            {
+              "label": "Compared the exact listing on both sites",
+              "value": "S11b_1"
+            },
+            {
+              "label": "Checked whether the cheaper one was genuine",
+              "value": "S11b_2"
+            },
+            {
+              "label": "Compared delivery cost and timing",
+              "value": "S11b_3"
+            },
+            {
+              "label": "Compared the return policies",
+              "value": "S11b_4"
+            },
+            {
+              "label": "Compared the reviews on both",
+              "value": "S11b_5"
+            },
+            {
+              "label": "Waited to see whether Myntra's price would drop to match",
+              "value": "S11b_6"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S11b_null",
+              "null": true
+            }
+          ]
+        },
+        "S11c": {
+          "head": "IF Q10 = S11c · more than I wanted to spend",
+          "options": [
+            {
+              "label": "Waited for a sale",
+              "value": "S11c_1"
+            },
+            {
+              "label": "Looked for a cheaper alternative in the same category",
+              "value": "S11c_2"
+            },
+            {
+              "label": "Checked for coupons or bank offers",
+              "value": "S11c_3"
+            },
+            {
+              "label": "Worked out whether it fitted my budget that month",
+              "value": "S11c_4"
+            },
+            {
+              "label": "Weighed it against other things I wanted to buy",
+              "value": "S11c_5"
+            },
+            {
+              "label": "Talked it over with someone",
+              "value": "S11c_6"
+            },
+            {
+              "label": "Decided to save up for it",
+              "value": "S11c_7"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S11c_null",
+              "null": true
+            }
+          ]
+        },
+        "S12": {
+          "head": "IF Q10 = S12 · worried about the hassle of returning it",
+          "options": [
+            {
+              "label": "Read the returns and exchange policy",
+              "value": "S12_1"
+            },
+            {
+              "label": "Checked whether that item was returnable at all",
+              "value": "S12_2"
+            },
+            {
+              "label": "Checked how long the return window was",
+              "value": "S12_3"
+            },
+            {
+              "label": "Read about other people's return experiences",
+              "value": "S12_4"
+            },
+            {
+              "label": "Checked whether pickup was available at my address",
+              "value": "S12_5"
+            },
+            {
+              "label": "Thought about paying cash on delivery so I wouldn't be out of pocket",
+              "value": "S12_6"
+            },
+            {
+              "label": "Asked someone who's returned something before",
+              "value": "S12_7"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S12_null",
+              "null": true
+            }
+          ]
+        },
+        "S13a": {
+          "head": "IF Q10 = S13a · wanted someone's opinion first",
+          "options": [
+            {
+              "label": "Sent it to a friend, partner or family member",
+              "value": "S13a_1"
+            },
+            {
+              "label": "Put it in a group chat",
+              "value": "S13a_2"
+            },
+            {
+              "label": "Posted it on a social platform for opinions",
+              "value": "S13a_3"
+            },
+            {
+              "label": "Showed it to someone in person",
+              "value": "S13a_4"
+            },
+            {
+              "label": "Asked in an online community",
+              "value": "S13a_5"
+            },
+            {
+              "label": "Kept checking for a reply",
+              "value": "S13a_6"
+            },
+            {
+              "label": "Went ahead and decided without waiting",
+              "value": "S13a_7"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S13a_null",
+              "null": true
+            }
+          ]
+        },
+        "S13b": {
+          "head": "IF Q10 = S13b · needed to check with whoever I share money with",
+          "options": [
+            {
+              "label": "Sent it to them to look at",
+              "value": "S13b_1"
+            },
+            {
+              "label": "Talked about it in person",
+              "value": "S13b_2"
+            },
+            {
+              "label": "Waited for a good moment to bring it up",
+              "value": "S13b_3"
+            },
+            {
+              "label": "Checked our budget or what else was coming up first",
+              "value": "S13b_4"
+            },
+            {
+              "label": "Decided to buy it out of my own money instead",
+              "value": "S13b_5"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S13b_null",
+              "null": true
+            }
+          ]
+        },
+        "S14": {
+          "head": "IF Q10 = S14 · no reason to order that day rather than later",
+          "options": [
+            {
+              "label": "Added it to my bag and left it sitting there",
+              "value": "S14_1"
+            },
+            {
+              "label": "Checked whether stock was running low",
+              "value": "S14_2"
+            },
+            {
+              "label": "Checked whether a sale was coming up",
+              "value": "S14_3"
+            },
+            {
+              "label": "Set myself a reminder or a deadline",
+              "value": "S14_4"
+            },
+            {
+              "label": "Waited until I actually needed it for something",
+              "value": "S14_5"
+            },
+            {
+              "label": "Told myself I'd decide at the weekend",
+              "value": "S14_6"
+            },
+            {
+              "label": "Nothing — I just kept opening it",
+              "value": "S14_null",
+              "null": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q12",
+      "type": "single",
+      "text": "Did any of that give you the answer you were after?",
+      "options": [
+        {
+          "label": "Yes, I got a clear answer",
+          "value": "yes"
+        },
+        {
+          "label": "Partly — it helped but didn't settle it",
+          "value": "partly"
+        },
+        {
+          "label": "No, I was no clearer afterwards",
+          "value": "no"
+        },
+        {
+          "label": "I was still waiting on it when I gave up",
+          "value": "still_waiting"
+        }
+      ],
+      "showIf": {
+        "q": "Q11",
+        "notOnly": "null"
+      }
+    },
+    {
+      "id": "Q13",
+      "type": "single",
+      "text": "After you got that answer, did you go back to <b>[item]<\/b> on Myntra?",
+      "options": [
+        {
+          "label": "Yes, the same day",
+          "value": "same_day"
+        },
+        {
+          "label": "Yes, but a few days later",
+          "value": "days_later"
+        },
+        {
+          "label": "No, I didn't go back to it",
+          "value": "no"
+        }
+      ],
+      "showIf": {
+        "q": "Q12",
+        "in": [
+          "yes",
+          "partly"
+        ]
+      }
+    },
+    {
+      "id": "Q14",
+      "type": "single",
+      "text": "In total, roughly how much time did you spend thinking about or looking into <b>[item]<\/b>?",
+      "options": [
+        {
+          "label": "Under 5 minutes",
+          "value": "lt_5m"
+        },
+        {
+          "label": "5–20 minutes",
+          "value": "5_20m"
+        },
+        {
+          "label": "20–60 minutes",
+          "value": "20_60m"
+        },
+        {
+          "label": "More than an hour",
+          "value": "gt_60m"
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "type": "single",
+      "text": "What happened to <b>[item]<\/b> in the end?",
+      "options": [
+        {
+          "label": "I bought it on Myntra",
+          "value": "bought_myntra"
+        },
+        {
+          "label": "I bought the same thing somewhere else",
+          "value": "bought_elsewhere"
+        },
+        {
+          "label": "I bought something similar instead",
+          "value": "bought_similar"
+        },
+        {
+          "label": "I'm still deciding",
+          "value": "still_deciding"
+        },
+        {
+          "label": "I decided against it",
+          "value": "decided_against"
+        },
+        {
+          "label": "It sold out or disappeared before I decided",
+          "value": "sold_out"
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "type": "multi",
+      "text": "When you opened <b>[item]<\/b> and still didn't order it, what did you feel? Pick up to two.",
+      "options": [
+        {
+          "label": "Annoyed with myself for not just deciding",
+          "value": "annoyed_self"
+        },
+        {
+          "label": "Annoyed that Myntra couldn't tell me what I needed to know",
+          "value": "annoyed_myntra"
+        },
+        {
+          "label": "Tired of thinking about it",
+          "value": "tired"
+        },
+        {
+          "label": "Worried I'd regret it if it went wrong",
+          "value": "fear_regret"
+        },
+        {
+          "label": "Something felt off about the listing",
+          "value": "listing_off"
+        },
+        {
+          "label": "Anxious it might sell out before I decided",
+          "value": "anxious_stock"
+        },
+        {
+          "label": "Relieved to put it off for another day",
+          "value": "relieved"
+        },
+        {
+          "label": "Nothing much — I just moved on",
+          "value": "nothing_much"
+        }
+      ],
+      "max": 2
+    },
+    {
+      "id": "Q17",
+      "type": "email",
+      "text": "What's your email address?",
+      "helper": "Only used if I follow up about this research — never shared, never added to any list."
+    },
+    {
+      "id": "Q18",
+      "type": "single",
+      "text": "Would you be up for a 20-minute chat about this? It really helps, and I'll work around your time.",
+      "options": [
+        {
+          "label": "Yes, happy to",
+          "value": "yes"
+        },
+        {
+          "label": "Maybe — tell me more first",
+          "value": "maybe"
+        },
+        {
+          "label": "No thanks",
+          "value": "no"
+        }
+      ],
+      "optional": true
+    }
+  ],
+  "endScreens": {
+    "A": "Thanks for your time — this one's specifically about Myntra wishlists, so there's nothing more to ask. Appreciate you clicking through.",
+    "D": "Ah — that's a stock problem rather than a decision problem, which is a different thing. Thanks for getting this far, that's all I need."
+  },
+  "piping": {
+    "[item]": {
+      "from": "Q5",
+      "fallback": "that item"
+    },
+    "[their Q8 choice]": {
+      "from": "Q8",
+      "use": "label",
+      "truncateAt": "—"
+    }
+  },
+  "meta": {
+    "id": "stuck-decider-v1",
+    "title": "Myntra wishlist decisions that don't quite happen",
+    "source": "Docs/stuck-decider-survey-final.html"
+  }
+};
+const Q = Object.fromEntries(SURVEY.questions.map(q => [q.id, q]));
+const ORDER = SURVEY.questions.map(q => q.id);
+const SHORT = { L0: "Still want it?", L1: "Like the photos?", L2: "Work for me?", L3: "The best one?", L4: "Worth the money?", L5: "Ready to order?" };
+let A, i, ended, log;
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function pipe(html) {
+  const item = (A.Q5 || "").trim() || SURVEY.piping["[item]"].fallback;
+  const q8 = Q.Q8.options.find(o => o.value === A.Q8);
+  const doubt = q8 ? q8.label.split("—")[0].trim() : "that";
+  return html.replace(/\[item\]/g, `<mark>${esc(item)}</mark>`).replace(/\[their Q8 choice\]/g, `<mark>${esc(doubt)}</mark>`)
+             .replace(/<b>(<mark>[\s\S]*?<\/mark>)<\/b>/g, "$1");
+}
+function optionsOf(q) {
+  if (q.blocks) return (q.blocks[A[q.branchOn]] || { options: [] }).options;
+  return q.options || [];
+}
+function shown(q) {
+  const c = q.showIf; if (!c) return true;
+  const v = A[c.q];
+  if (c.notOnly) return Array.isArray(v) && v.some(x => !x.endsWith(c.notOnly));
+  if (c.in) return c.in.includes(v);
+  return true;
+}
+function labelOf(q, v) {
+  if (q.type === "matrix") return "rated all six";
+  if (q.type === "email") return "skipped in this demo";
+  if (q.type === "text") return `“${v}”`;
+  const opts = optionsOf(q);
+  const one = x => (opts.find(o => o.value === x) || {}).label || x;
+  return Array.isArray(v) ? v.map(one).join("; ") : one(v);
+}
+
+function reset() { A = {}; i = 0; ended = null; log = []; draw(); }
+function advance() {
+  const q = Q[ORDER[i]];
+  log.push({ id: q.id, text: labelOf(q, A[q.id]) });
+  const opt = optionsOf(q).find(o => o.value === A[q.id]);
+  if (opt && opt.exit) { ended = opt.exit; draw(); return; }
+  i++;
+  while (i < ORDER.length && !shown(Q[ORDER[i]])) {
+    const s = Q[ORDER[i]];
+    log.push({ id: s.id, skipped: s.id === "Q12" ? "skipped: you tried nothing" : "skipped: only asked if something helped" });
+    i++;
+  }
+  draw();
+}
+
+function question(q) {
+  const opts = optionsOf(q);
+  let body = "";
+  if (q.type === "single") body = `<div class="opts">${opts.map(o => `<button class="opt" type="button" data-v="${esc(o.value)}" aria-pressed="${A[q.id] === o.value}">${esc(o.label)}</button>`).join("")}</div>`;
+  if (q.type === "multi") {
+    const cur = A[q.id] || [];
+    body = `<div class="opts">${opts.map(o => `<button class="opt" type="button" data-m="${esc(o.value)}" aria-pressed="${cur.includes(o.value)}">${esc(o.label)}</button>`).join("")}</div>`;
+  }
+  if (q.type === "text") body = `<input type="text" id="txt" value="${esc(A[q.id] ?? "black formal shoes")}" aria-label="Your item">`;
+  if (q.type === "matrix") {
+    const cur = A[q.id] || {};
+    body = q.rows.map(r => `<div class="mrow">${esc(r.label)}<div class="seg">${q.scale.map(s => `<button class="opt" type="button" data-r="${r.code}" data-s="${s.value}" aria-pressed="${cur[r.code] === s.value}">${esc(s.label)}</button>`).join("")}</div></div>`).join("");
+  }
+  if (q.type === "email") body = `<input type="text" disabled value="you@example.com" aria-label="Email (disabled in demo)"><p class="help">In the real survey this asked for an email, only to arrange an interview. Skipped here.</p>`;
+  const ready = q.type === "text" || q.type === "email" || q.optional ? true
+    : q.type === "multi" ? (A[q.id] || []).length > 0
+    : q.type === "matrix" ? q.rows.every(r => (A[q.id] || {})[r.code] !== undefined)
+    : A[q.id] !== undefined;
+  const auto = q.type === "single";
+  return `<div class="prog"><i style="width:${Math.round(i / ORDER.length * 100)}%"></i></div>
+    <div class="qid">${q.id}${q.type === "multi" ? ` · pick ${q.max ? "up to " + q.max : "all that apply"}` : ""}</div>
+    <div class="qt">${pipe(q.text)}</div>${q.helper ? `<p class="help">${esc(q.helper)}</p>` : ""}${body}
+    <div class="row"><button class="ghost" type="button" id="restart">Start again</button>${auto ? "" : `<button class="btn" type="button" id="next" ${ready ? "" : "disabled"}>Next</button>`}</div>`;
+}
+
+function draw() {
+  const ph = document.getElementById("phone");
+  if (ended) ph.innerHTML = `<div class="qid">Survey ended early · End ${ended}</div><div class="endscr">${esc(SURVEY.endScreens[ended])}</div><div class="row"><button class="ghost" type="button" id="restart">Start again</button></div>`;
+  else if (i >= ORDER.length) ph.innerHTML = `<div class="prog"><i style="width:100%"></i></div><div class="qt">That's the whole survey.</div><p class="help">You answered ${log.filter(l => !l.skipped).length} questions and skipped ${log.filter(l => l.skipped).length}. A shopper with a different doubt would have seen different follow-ups.</p><div class="row"><button class="ghost" type="button" id="restart">Start again</button></div>`;
+  else ph.innerHTML = question(Q[ORDER[i]]);
+
+  document.getElementById("path").innerHTML = log.length ? log.map(l => l.skipped ? `<li class="skipped"><b>${l.id}</b>${l.skipped}</li>` : `<li><b>${l.id}</b>${esc(l.text)}</li>`).join("") + (ended ? `<li class="endl"><b>End ${ended}</b>survey ended here</li>` : "")
+    : `<li class="skipped">Your answers will appear here.</li>`;
+
+  const answered = new Set(log.filter(l => !l.skipped).map(l => l.id)), skipped = new Set(log.filter(l => l.skipped).map(l => l.id));
+  document.querySelectorAll(".node[data-q]").forEach(n => {
+    const id = n.dataset.q;
+    n.classList.toggle("on", answered.has(id));
+    n.classList.toggle("skip", skipped.has(id) || (!!ended && !answered.has(id)));
+    n.classList.toggle("now", !ended && ORDER[i] === id);
+  });
+  const q8 = Q.Q8.options.find(o => o.value === A.Q8);
+  document.querySelectorAll('em[data-p="item"]').forEach(e => e.textContent = A.Q5 ? A.Q5 : "[your item]");
+  document.querySelectorAll('em[data-p="doubt"]').forEach(e => e.textContent = q8 ? q8.label.split("—")[0].trim().toLowerCase() : "[your doubt]");
+  document.querySelectorAll(".end").forEach(e => e.classList.toggle("on", ended === e.dataset.end));
+  document.querySelectorAll("#fan span").forEach(s => s.classList.toggle("on", A.Q8 === s.dataset.l));
+}
+
+document.getElementById("fan").innerHTML = Q.Q8.options.map(o => `<span data-l="${o.value}">${SHORT[o.value] || o.value}</span>`).join("");
+document.getElementById("phone").addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.id === "restart") return reset();
+  const q = Q[ORDER[i]];
+  if (t.id === "next") { if (q.type === "text") A[q.id] = document.getElementById("txt").value.trim() || SURVEY.piping["[item]"].fallback; return advance(); }
+  if (t.dataset.v !== undefined) { A[q.id] = t.dataset.v; return advance(); }
+  if (t.dataset.m !== undefined) {
+    let cur = A[q.id] || []; const v = t.dataset.m;
+    if (v.endsWith("null")) cur = cur.includes(v) ? [] : [v];
+    else { cur = cur.filter(x => !x.endsWith("null")); cur = cur.includes(v) ? cur.filter(x => x !== v) : (q.max && cur.length >= q.max ? cur : [...cur, v]); }
+    A[q.id] = cur; return draw();
+  }
+  if (t.dataset.r !== undefined) { A[q.id] = { ...(A[q.id] || {}), [t.dataset.r]: Number(t.dataset.s) }; return draw(); }
+});
+reset();
+</script>
+</body>
+</html>

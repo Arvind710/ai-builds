@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stuck Decider Survey — final instrument &amp; analysis plan</title>
+<style>
+  :root{
+    --paper:#FBFAF7; --ink:#161D29; --muted:#6B7280; --faint:#9AA1AC; --rule:#E3DFD7;
+    --logic:#175F7A; --logic-bg:#EAF2F5; --analysis:#9C5A05; --analysis-bg:#FBF3E7;
+    --exit:#8A7F72; --exit-bg:#F4F1EC;
+    --serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+    --sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans);
+    font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:820px; margin:0 auto; padding:56px 28px 96px}
+
+  .masthead{border-bottom:2px solid var(--ink); padding-bottom:22px; margin-bottom:34px}
+  .kicker{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted);
+    font-weight:600; margin-bottom:14px}
+  h1{font-family:var(--serif); font-size:31px; line-height:1.2; margin:0 0 12px; font-weight:normal}
+  .standfirst{color:var(--muted); font-size:14.5px; max-width:64ch; margin:0}
+  .meta{display:flex; gap:24px; flex-wrap:wrap; margin-top:20px; font-size:12px; color:var(--faint)}
+  .meta b{color:var(--ink); font-weight:600}
+
+  .flow{
+    background:#fff; border:1px solid var(--rule); border-left:3px solid var(--logic);
+    border-radius:3px; padding:20px 24px; margin-bottom:34px;
+  }
+  .flow h3{font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--logic);
+    margin:0 0 14px; font-weight:700}
+  .flow pre{
+    font-family:var(--mono); font-size:12px; line-height:1.75; margin:0; color:#33414D;
+    overflow-x:auto; white-space:pre;
+  }
+  .flow pre b{color:var(--logic); font-weight:600}
+  .flow pre i{color:var(--exit); font-style:normal}
+
+  .formcard{background:#fff; border:1px solid var(--rule); border-radius:3px;
+    padding:0 0 8px; margin-bottom:44px}
+  .formhead{padding:28px 30px 24px; border-bottom:1px solid var(--rule)}
+  .formhead h2{font-family:var(--serif); font-size:22px; margin:0 0 10px; font-weight:normal}
+  .formhead p{margin:0 0 16px; color:var(--muted); font-size:14px; max-width:58ch}
+  ol.roadmap{margin:0; padding-left:0; list-style:none; counter-reset:rm;
+    border-top:1px solid #F0EEEA; padding-top:14px}
+  ol.roadmap li{counter-increment:rm; position:relative; padding:4px 0 4px 30px;
+    font-size:13.5px; color:#3A4351}
+  ol.roadmap li::before{content:counter(rm); position:absolute; left:0; top:4px;
+    font-family:var(--mono); font-size:11px; color:var(--logic); background:var(--logic-bg);
+    width:19px; height:19px; border-radius:50%; display:flex; align-items:center; justify-content:center}
+
+  .part{padding:26px 30px 8px; border-bottom:1px solid var(--rule)}
+  .part:last-child{border-bottom:none}
+  .partlabel{font-size:11px; letter-spacing:.13em; text-transform:uppercase;
+    font-weight:700; color:var(--logic); margin-bottom:4px}
+  .partname{font-family:var(--serif); font-size:18px; margin:0 0 6px; color:var(--ink)}
+  .partblurb{font-size:13px; color:var(--muted); margin:0 0 20px; max-width:60ch}
+  .partblurb b{color:#3A4351}
+
+  .q{margin-bottom:26px}
+  .q:last-child{margin-bottom:20px}
+  .qnum{font-family:var(--mono); font-size:11px; color:var(--faint); display:block; margin-bottom:5px}
+  .qtext{font-family:var(--serif); font-size:16.5px; line-height:1.45; margin:0 0 4px}
+  .helper{font-size:13px; color:var(--muted); margin:6px 0 10px; max-width:60ch}
+  .examples{font-size:13px; color:#3A4351; background:#FAFAF8; border:1px solid #EFEDE8;
+    border-radius:2px; padding:9px 12px; margin:8px 0 0; max-width:60ch}
+  .examples b{font-weight:600; color:var(--muted); font-size:11px; letter-spacing:.06em;
+    text-transform:uppercase; display:block; margin-bottom:4px}
+  ul.opts{list-style:none; margin:10px 0 0; padding:0}
+  ul.opts li{padding:7px 0 7px 26px; position:relative; font-size:14.5px; line-height:1.45}
+  ul.opts li::before{content:""; position:absolute; left:2px; top:12px; width:12px; height:12px;
+    border:1.5px solid #B9BEC6; border-radius:50%}
+  ul.opts.check li::before{border-radius:2px}
+  .textbox{border:1px solid var(--rule); border-radius:2px; background:#FCFCFB;
+    padding:9px 12px; color:var(--faint); font-size:14px; margin-top:10px; font-style:italic}
+
+  .route{display:inline-block; margin-left:8px; padding:1px 8px; font-size:11px;
+    font-family:var(--mono); background:var(--logic-bg); color:var(--logic);
+    border-radius:2px; white-space:nowrap; vertical-align:1px}
+  .route.exit{background:var(--exit-bg); color:var(--exit)}
+  .tag{display:inline-block; margin-left:8px; padding:1px 7px; font-size:10.5px;
+    font-family:var(--mono); background:#F1EFEC; color:#7A736A; border-radius:2px}
+  .code{font-family:var(--mono); font-size:10.5px; color:var(--faint); margin-left:6px}
+
+  .endscreen{
+    background:var(--exit-bg); border:1px solid #E5E0D8; border-radius:3px;
+    padding:14px 18px; margin:14px 0 0; font-size:13.5px; color:#5C544A;
+  }
+  .endscreen b{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--exit); display:block; margin-bottom:5px}
+
+  .logicnote{margin:14px 0 0; padding:11px 14px; background:var(--logic-bg);
+    border-left:2px solid var(--logic); font-size:12.5px; color:#1B4A5C; line-height:1.5}
+  .logicnote b{font-weight:600}
+  .logicnote p{margin:0 0 8px}
+  .logicnote p:last-child{margin-bottom:0}
+
+  .defbox{
+    background:#F7F9FA; border:1px solid #DDE7EB; border-radius:3px;
+    padding:16px 20px; margin:0 0 22px; font-size:14px; color:#33414D; max-width:64ch;
+  }
+  .defbox b{color:var(--logic)}
+
+  table.matrix{border-collapse:collapse; width:100%; margin-top:14px; font-size:13.5px}
+  table.matrix th{font-size:10px; color:var(--muted); font-weight:600; padding:0 4px 9px;
+    text-align:center; vertical-align:bottom; width:64px}
+  table.matrix th:first-child{text-align:left; width:auto; padding-right:12px}
+  table.matrix td{padding:11px 4px; border-top:1px solid #EFEDE8; text-align:center; color:var(--faint)}
+  table.matrix td:first-child{text-align:left; color:var(--ink); line-height:1.45; padding-right:12px}
+  .radio-dot{display:inline-block; width:12px; height:12px; border:1.5px solid #B9BEC6; border-radius:50%}
+  .rowlabel{font-weight:600; display:block; margin-bottom:2px}
+  .rowgloss{font-size:12.5px; color:var(--muted); line-height:1.4}
+
+  .cond{border:1px dashed var(--rule); border-radius:3px; background:#FCFCFA;
+    padding:13px 17px 7px; margin-bottom:11px}
+  .condhead{font-family:var(--mono); font-size:11px; color:var(--logic); margin-bottom:9px;
+    letter-spacing:.02em; font-weight:600}
+  .cond ul.opts{margin-top:4px}
+  .cond ul.opts li{font-size:13.8px; padding-top:4px; padding-bottom:4px}
+  .layerband{
+    font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    color:#fff; background:var(--logic); padding:4px 11px; border-radius:2px;
+    display:inline-block; margin:20px 0 10px;
+  }
+
+  /* analysis */
+  .analysis{background:var(--analysis-bg); border:1px solid #EBD9BE; border-radius:3px;
+    padding:30px 30px 24px}
+  .analysis .kicker{color:var(--analysis)}
+  .analysis h2{font-family:var(--serif); font-size:23px; margin:0 0 10px; font-weight:normal}
+  .analysis > p.intro{color:#6D5433; font-size:14px; margin:0 0 8px; max-width:64ch}
+  .chain{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin:20px 0 26px;
+    font-family:var(--mono); font-size:11.5px; color:var(--analysis)}
+  .chain span{background:#fff; border:1px solid #EBD9BE; padding:6px 11px; border-radius:2px}
+  .chain i{font-style:normal; color:#C0A578}
+
+  .dec{background:#fff; border:1px solid #EBD9BE; border-radius:3px;
+    padding:20px 22px; margin-bottom:18px}
+  .dechead{display:flex; align-items:baseline; gap:10px; margin-bottom:4px}
+  .decnum{font-family:var(--mono); font-size:10.5px; color:#fff; background:var(--analysis);
+    padding:2px 8px; border-radius:2px; letter-spacing:.04em}
+  .dectitle{font-family:var(--serif); font-size:18px; margin:0}
+  .decq{font-size:12px; font-family:var(--mono); color:#8A7554; margin:0 0 14px}
+  .dec p{margin:0 0 10px; font-size:14px; color:#4A4237; max-width:66ch}
+  .dec p:last-child{margin-bottom:0}
+
+  table.calc{border-collapse:collapse; width:100%; margin:6px 0 12px; font-size:13.5px}
+  table.calc th{text-align:left; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--analysis); font-weight:700; padding:0 14px 7px 0; border-bottom:1px solid #EBD9BE}
+  table.calc td{padding:10px 14px 10px 0; border-bottom:1px solid #F3EADA;
+    vertical-align:top; color:#4A4237}
+  table.calc tr:last-child td{border-bottom:none}
+  table.calc td:first-child{font-weight:600}
+  table.calc code{font-family:var(--mono); font-size:12px; background:#FBF3E7;
+    padding:1px 5px; border-radius:2px; white-space:nowrap}
+
+  .rule{background:#FBF3E7; border-left:3px solid var(--analysis); padding:12px 15px;
+    margin:12px 0 0; font-size:13.5px; color:#4A4237}
+  .rule b{color:var(--analysis)}
+
+  .prep{background:#fff; border:1px dashed #DCC9A6; border-radius:3px;
+    padding:18px 22px; margin-bottom:22px}
+  .prep h4{font-family:var(--serif); font-size:16px; margin:0 0 10px; font-weight:normal}
+  .prep ul{margin:0; padding-left:18px; font-size:13.5px; color:#4A4237}
+  .prep li{margin-bottom:7px; line-height:1.5}
+  .prep li:last-child{margin-bottom:0}
+
+  .advanced{
+    background:#fff; border:1px solid #EBD9BE; border-radius:3px;
+    padding:20px 22px; margin-bottom:18px;
+  }
+  .advanced h4{font-family:var(--serif); font-size:17px; margin:0 0 4px; font-weight:normal}
+  .advanced .decq{margin-bottom:12px}
+  .advanced p{margin:0 0 10px; font-size:14px; color:#4A4237; max-width:66ch}
+  .advanced p:last-child{margin-bottom:0}
+
+  .caution{margin-top:6px; padding:16px 18px; background:#fff;
+    border-left:3px solid var(--analysis); font-size:13.5px; color:#4A4237}
+  .caution b{color:var(--analysis)}
+  .caution p{margin:0 0 12px}
+  .caution p:last-child{margin-bottom:0}
+
+  @media print{body{background:#fff} .wrap{padding:0; max-width:none} .part,.dec{break-inside:avoid}}
+  @media (max-width:600px){
+    .wrap{padding:32px 16px 60px}
+    .part,.formhead{padding-left:18px; padding-right:18px}
+    .analysis{padding:22px 18px}
+    table.matrix th{width:44px; font-size:9px}
+    h1{font-size:25px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="masthead">
+    <div class="kicker">Primary research instrument · final · Myntra</div>
+    <h1>Which decision uncertainty blocks a wishlist purchase?</h1>
+    <p class="standfirst">Episode-recall survey for one segment. <b>Stuck Decider</b> = wants the item, can afford it, isn't waiting on anything external, hasn't settled whether this particular item is right — and would order the moment they did.</p>
+    <div class="meta">
+      <span><b>18</b> questions</span>
+      <span><b>~6</b> min</span>
+      <span><b>2</b> conditional stages</span>
+      <span><b>2</b> exit points</span>
+      <span>Target <b>n≥30</b> qualified</span>
+    </div>
+  </div>
+
+  <div class="flow">
+    <h3>Routing map</h3>
+<pre>Q1  do you save to your Myntra wishlist?
+     ├─ never save / don't use Myntra ────────────────────── <i>END A</i>
+     └─ yes ─→ Q2  where do you drop off most?  <b>(recorded, never routes)</b>
+                └─→ Q4 … Q9  <b>(no qualifier — everyone continues)</b>
+                          └─→ Q10 <b>which stage</b>   (6 blocks, by Q8 layer)
+                               ├─ S15 size wasn't in stock ── <i>END D</i>
+                               └─→ Q11 <b>which workarounds</b> (27 blocks, by Q10 stage)
+                                    └─→ Q12 … Q18</pre>
+  </div>
+
+  <!-- ============ THE FORM ============ -->
+  <div class="formcard">
+
+    <div class="formhead">
+      <h2>Myntra wishlist decisions that don't quite happen</h2>
+      <p>About six minutes. There are no right answers — I'm trying to understand how people decide about things they've saved on Myntra. Nothing you write is shared with anyone.</p>
+      <ol class="roadmap">
+        <li>How you use your Myntra wishlist</li>
+        <li>What usually stops you from ordering</li>
+        <li>One particular item you couldn't decide about</li>
+        <li>What you were unsure about</li>
+        <li>What you did to try to clear it up</li>
+        <li>How it ended</li>
+      </ol>
+    </div>
+
+    <!-- PART 1 -->
+    <div class="part">
+      <div class="partlabel">Part 1 of 6</div>
+      <p class="partname">How you use your Myntra wishlist</p>
+      <p class="partblurb">Two quick questions about your habits in general.</p>
+
+      <div class="q">
+        <span class="qnum">Q1 · single select</span>
+        <p class="qtext">Do you save items to your wishlist on Myntra?</p>
+        <ul class="opts">
+          <li>Yes, regularly</li>
+          <li>Yes, occasionally</li>
+          <li>I use Myntra but never save items <span class="route exit">→ END A</span></li>
+          <li>I don't use Myntra <span class="route exit">→ END A</span></li>
+        </ul>
+        <div class="endscreen">
+          <b>End screen A</b>
+          "Thanks for your time — this one's specifically about Myntra wishlists, so there's nothing more to ask. Appreciate you clicking through."
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qnum">Q2 · single select · <b>funnel validation — recorded, never routes</b></span>
+        <p class="qtext">Buying something you've saved takes a few steps — which one do you get stuck at most?</p>
+        <ul class="opts">
+          <li>Opening the wishlist again — I forget I ever saved it, or I don't know where the wishlist is <span class="tag">A</span></li>
+          <li>Finding the item in there — I can't spot it, or the old stuff is buried at the bottom <span class="tag">B</span></li>
+          <li>Adding it to my bag — I open it, look at it, and still leave it there <span class="tag">C</span></li>
+          <li>Placing the order — payment fails, my pincode isn't served, the final cost surprises me, or terms show up late <span class="tag">D</span></li>
+          <li>None of these — I usually do buy what I save</li>
+        </ul>
+        <div class="logicnote">
+          <p><b>Each option names a step and then shows what it looks like.</b> Earlier versions made the respondent reconstruct the journey out of five near-identical two-clause sentences, and three pilot respondents in a row failed on it. The examples do that work instead.</p>
+          <p><b>Option C is described as behaviour, not as reasons.</b> A, B and D name mechanical obstacles — a forgotten save, a buried listing, a failed payment. Writing C as <i>can't decide about fit, style, price</i> would put internal states next to obstacles, and internal states are occasionally true of everyone, so C would over-attract and tilt the very distribution this question exists to measure. It would also pre-empt Q3, which is the question built to collect those reasons and which must come first for exactly that reason.</p>
+          <p><b>It records but doesn't route.</b> Someone whose <i>most common</i> drop-off is A can still have had a Stage C episode, and Q3 is what actually qualifies them. Using Q2 as a screen would throw away real respondents and bias the funnel distribution toward people who only ever drop off at one place.</p>
+          <p><b>Why it comes before Q3.</b> Q3 describes a Stage C situation. Ask this after it and the answer just echoes it.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PART 2 -->
+    <div class="part">
+      <div class="partlabel">Part 2 of 6</div>
+      <p class="partname">What usually stops you from ordering</p>
+      <p class="partblurb">About the moment you've found something you want in your wishlist, and it still doesn't go into your bag.</p>
+
+      <div class="q">
+        <span class="qnum">Q4 · single select · <b>asked of everyone</b></span>
+        <p class="qtext">How often does that happen — you want something, you go back to it more than once, and you still <b>can't</b> decide?</p>
+        <div class="logicnote">
+          <p><b>There is no qualifier any more.</b> Q3 asked respondents to classify themselves as a decider or a waiter, and was rewritten four times without ever working: people who described themselves as stuck deciders in conversation picked the waiting option anyway. Self-classification was the wrong instrument, and rather than replace one gate with another, it was removed on 23 Aug. Everyone who saves to a wishlist now answers everything.</p>
+          <p><b>The cut moves to analysis.</b> Q4 is the frequency of the stuck experience and is asked of everyone, so the sample can be split on it after the fact and re-split differently if the first cut looks wrong. That is the advantage of not gating: a gate throws away the respondents it was wrong about, and leaves no way to find out that it was.</p>
+          <p><b>The cost.</b> Everyone answers Q5-Q18, including people the study is not about, and their answers to the uncertainty battery will be thin rather than absent. Watch for null-only Q11, "Nothing much" at Q16 and a soft Q8 — the same tells as before, now carrying more of the load.</p>
+        </div>
+        <ul class="opts">
+          <li>Often — there are usually a few of these sitting in my wishlist</li>
+          <li>Every so often</li>
+          <li>Rarely</li>
+          <li>It's only happened once that I can think of</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PART 3 -->
+    <div class="part">
+      <div class="partlabel">Part 3 of 6</div>
+      <p class="partname">One particular item</p>
+      <p class="partblurb">The rest of the survey is about a single item, so your answers stay concrete rather than general.</p>
+
+      <div class="q">
+        <span class="qnum">Q5 · short text · piped into every later question</span>
+        <p class="qtext">Bring to mind the <b>most recent</b> time this happened. How would you describe that item?</p>
+        <p class="helper">No need for the exact product name — just enough that you'll know which one you mean when it comes up later.</p>
+        <div class="examples">
+          <b>For example</b>
+          black formal shoes · that oversized tee from H&amp;M · a thin gold bracelet · rust co-ord set · white chunky sneakers
+        </div>
+        <div class="textbox">Your answer</div>
+        <div class="logicnote"><b>A retrieval commitment device.</b> Writing the description forces recall of one concrete instance. Without it people answer about "wishlist items in general", and the episode design collapses.</div>
+      </div>
+
+      <div class="q">
+        <span class="qnum">Q6 · single select</span>
+        <p class="qtext">Roughly when was this?</p>
+        <ul class="opts">
+          <li>In the last week</li><li>1–4 weeks ago</li><li>1–3 months ago</li><li>More than 3 months ago</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PART 4 -->
+    <div class="part">
+      <div class="partlabel">Part 4 of 6</div>
+      <p class="partname">What you were unsure about</p>
+
+      <div class="defbox">
+        When you're deciding whether to order clothes online, a handful of <b>uncertainties</b> tend to come up — things you're not sure about, that you'd want settled before you commit. The next three questions are about which of those uncertainties you had with <b>[item]</b>, and which one mattered most.
+      </div>
+
+      <div class="q">
+        <span class="qnum">Q7 · matrix · rows randomised</span>
+        <p class="qtext">Here are the six kinds of uncertainty people usually have when deciding whether to buy something. While you were going back and forth about <b>[item]</b>, how much did each one hold you back?</p>
+        <p class="helper">On a phone, turn it sideways — this one is wider than the rest.</p>
+        <table class="matrix">
+          <tr>
+            <th></th>
+            <th>Not<br>at all</th><th>A bit</th><th>A lot</th>
+          </tr>
+          <tr>
+            <td><span class="rowlabel">Whether I still wanted it <span class="code">L0</span></span>
+              <span class="rowgloss">Had my taste moved on, was it still in trend, could I still remember why I'd saved it</span></td>
+            <td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td>
+          </tr>
+          <tr>
+            <td><span class="rowlabel">Whether the real thing matches the photos <span class="code">L1</span></span>
+              <span class="rowgloss">Fabric and feel, the actual colour, how well made it is, whether the seller and product are genuine</span></td>
+            <td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td>
+          </tr>
+          <tr>
+            <td><span class="rowlabel">Whether it would work for me <span class="code">L2</span></span>
+              <span class="rowgloss">Which size to order, how it'd sit on my body, whether the style would suit me, whether it's right for the occasion, whether I'd have anything to wear it with</span></td>
+            <td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td>
+          </tr>
+          <tr>
+            <td><span class="rowlabel">Whether it was the best choice <span class="code">L3</span></span>
+              <span class="rowgloss">Compared with other things in my wishlist, and compared with what's available elsewhere — other sites, other brands, shops</span></td>
+            <td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td>
+          </tr>
+          <tr>
+            <td><span class="rowlabel">Whether it was worth the money <span class="code">L4</span></span>
+              <span class="rowgloss">Whether the quality justified the price, whether the price had changed, whether it was cheaper elsewhere, whether I wanted to spend that much</span></td>
+            <td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td>
+          </tr>
+          <tr>
+            <td><span class="rowlabel">Whether I was ready to order it that day <span class="code">L5</span></span>
+              <span class="rowgloss">Wanting someone's opinion first, needing to check with someone, the hassle if it turned out wrong, or just no reason to do it right then</span></td>
+            <td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td><td><span class="radio-dot"></span></td>
+          </tr>
+        </table>
+        <div class="logicnote">
+          <p><b>Trend sits in L0, style sits in L2.</b> "Is this still in fashion generally" is a question about the item; "would this style suit me" is a question about the person. Different uncertainties, different solutions — keeping the words distinct stops respondents merging them.</p>
+          <p><b>Every row states its contents.</b> "Whether it was the best choice" is meaningless until you name wishlist comparison and cross-platform comparison.</p>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qnum">Q8 · single select · forced choice</span>
+        <p class="qtext">If you could have just one of these uncertainties cleared up, which would it be?</p>
+        <p class="helper">Pick one — and assume it's an answer you'd fully trust.</p>
+        <ul class="opts">
+          <li><b>Whether I still wanted it</b> — taste, trend, why I saved it <span class="code">L0</span></li>
+          <li><b>Whether the real thing matches the photos</b> — fabric, colour, quality, authenticity <span class="code">L1</span></li>
+          <li><b>Whether it would work for me</b> — size, fit, style, occasion, what I'd wear it with <span class="code">L2</span></li>
+          <li><b>Whether it was the best choice</b> — versus my other saves, versus what's elsewhere <span class="code">L3</span></li>
+          <li><b>Whether it was worth the money</b> — quality for price, price changes, cheaper options <span class="code">L4</span></li>
+          <li><b>Whether I was ready to order it</b> — someone's opinion, checking with someone, return hassle, no reason that day <span class="code">L5</span></li>
+        </ul>
+      </div>
+
+      <div class="q">
+        <span class="qnum">Q9 · single select · <b>the decisive question</b></span>
+        <p class="qtext">If that one uncertainty had been completely cleared up, would you have ordered <b>[item]</b> that same day?</p>
+        <ul class="opts">
+          <li>Yes, I'd have ordered it</li>
+          <li>No — something else would still have stopped me</li>
+          <li>Not sure</li>
+        </ul>
+        <div class="logicnote"><b>This decides the shape of your MVP.</b> A high "yes" rate means one cleared uncertainty converts, and you can build narrowly. A high "no" rate means uncertainties come in clusters and clearing one changes nothing — so the MVP has to cover several, or change how the decision gets made.</div>
+      </div>
+    </div>
+
+    <!-- PART 5a -->
+    <div class="part">
+      <div class="partlabel">Part 5 of 6 · conditional on Q8</div>
+      <p class="partname">The exact thing you couldn't settle</p>
+      <p class="partblurb">Respondents see <b>only the block matching their Q8 answer</b>.</p>
+
+      <div class="q">
+        <span class="qnum">Q10 · single select</span>
+        <p class="qtext">You said &ldquo;<b>[their Q8 choice]</b>&rdquo; was the uncertainty you'd most want cleared up. Which part of it was the problem?</p>
+
+        <div class="cond">
+          <div class="condhead">IF Q8 = L0 · whether I still wanted it</div>
+          <ul class="opts">
+            <li>I'd forgotten what I was looking for when I saved it <span class="code">S1a</span></li>
+            <li>I still liked it, but not as much as when I saved it <span class="code">S1b</span></li>
+            <li>I'd seen it so many times it had stopped feeling exciting <span class="code">S1c</span></li>
+            <li>I'd started wondering whether it was still in trend <span class="code">S1d</span></li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q8 = L1 · whether the real thing matches the photos</div>
+          <ul class="opts">
+            <li>I couldn't tell what the fabric would feel like — thickness, stretch, softness <span class="code">S2a</span></li>
+            <li>I wasn't sure the colour would look the same in real life <span class="code">S2b</span></li>
+            <li>I couldn't judge how well made it was — stitching, buttons, finishing <span class="code">S2c</span></li>
+            <li>I suspected the photos were styled or edited to flatter it <span class="code">S2d</span></li>
+            <li>I wasn't sure the seller was genuine or the product was authentic <span class="code">S3</span></li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q8 = L2 · whether it would work for me</div>
+          <ul class="opts">
+            <li>I didn't know which size to order in that brand <span class="code">S4a</span></li>
+            <li>I knew my size, but wasn't sure it would sit right on my body shape <span class="code">S4b</span></li>
+            <li>Even if it fit, I wasn't sure the style would suit me <span class="code">S5</span></li>
+            <li>I wasn't sure it was right for the occasion I had in mind <span class="code">S6</span></li>
+            <li>I wasn't sure I owned anything to wear it with <span class="code">S7a</span></li>
+            <li>I suspected I already owned something very similar <span class="code">S7b</span></li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q8 = L3 · whether it was the best choice</div>
+          <ul class="opts">
+            <li>I had other similar things saved and couldn't choose between them <span class="code">S8a</span></li>
+            <li>The descriptions were too different across brands to compare properly <span class="code">S8b</span></li>
+            <li>I felt I hadn't looked around enough on Myntra yet <span class="code">S9a</span></li>
+            <li>I'd seen something similar elsewhere and couldn't tell which was better <span class="code">S9b</span></li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q8 = L4 · whether it was worth the money</div>
+          <ul class="opts">
+            <li>I couldn't tell whether the quality matched what it cost <span class="code">S10</span></li>
+            <li>The price had gone up since I saved it <span class="code">S11a</span></li>
+            <li>I'd seen the same or similar cheaper elsewhere <span class="code">S11b</span></li>
+            <li>It was simply more than I wanted to spend on that kind of thing <span class="code">S11c</span></li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q8 = L5 · whether I was ready to order it</div>
+          <ul class="opts">
+            <li>I was worried about the effort of returning it if it turned out wrong <span class="code">S12</span></li>
+            <li>I wanted someone's opinion before ordering <span class="code">S13a</span></li>
+            <li>I needed to check with whoever I share money with <span class="code">S13b</span></li>
+            <li>There was no reason to order that day rather than later <span class="code">S14</span></li>
+            <li>My size wasn't actually in stock <span class="code">S15</span> <span class="route exit">→ END D</span></li>
+          </ul>
+        </div>
+
+        <div class="endscreen">
+          <b>End screen D</b>
+          "Ah — that's a stock problem rather than a decision problem, which is a different thing. Thanks for getting this far, that's all I need."
+        </div>
+      </div>
+    </div>
+
+    <!-- PART 5b — 27 workaround blocks -->
+    <div class="part">
+      <div class="partlabel">Part 5 of 6 · conditional on Q10</div>
+      <p class="partname">What you did to try to clear it up</p>
+      <p class="partblurb">Respondents see <b>only the block matching their Q10 answer</b> — 27 blocks, one per stage. Each list is written for that specific uncertainty, because what you do about "which size to order" shares almost nothing with what you do about "is the seller genuine".</p>
+
+      <div class="q">
+        <span class="qnum">Q11 · multi select · no limit</span>
+        <p class="qtext">Which of these did you actually do about <b>[item]</b>? Tick everything you did, even if it didn't help.</p>
+
+        <span class="layerband">L0 · whether I still wanted it</span>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S1a · forgotten what I was looking for</div>
+          <ul class="opts check">
+            <li>Scrolled through my wishlist to see what else I'd saved around the same time</li>
+            <li>Tried to remember what I'd been shopping for that day</li>
+            <li>Checked my recently viewed items or search history</li>
+            <li>Looked at my past orders to work out what I'd been after</li>
+            <li>Looked at the rest of that category to jog my memory</li>
+            <li>Asked myself whether I'd still go looking for it today</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S1b · liked it less than when I saved it</div>
+          <ul class="opts check">
+            <li>Deliberately left it a while to see whether the feeling came back</li>
+            <li>Browsed new arrivals to see whether something else appealed more</li>
+            <li>Looked at it alongside my other saves to see if it still stood out</li>
+            <li>Pictured myself wearing it to something coming up</li>
+            <li>Cleared other things out of my wishlist to see if it survived the cut</li>
+            <li>Asked someone whether they still liked it</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S1c · seen it so often it stopped feeling exciting</div>
+          <ul class="opts check">
+            <li>Removed it from my wishlist and re-added it later</li>
+            <li>Stopped opening the wishlist for a while on purpose</li>
+            <li>Looked at fresh options in the same category to compare the feeling</li>
+            <li>Looked at it on someone else — a photo, a video, a friend</li>
+            <li>Tried to remember what made me save it in the first place</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S1d · wondering whether it was still in trend</div>
+          <ul class="opts check">
+            <li>Looked at what's new in that category on Myntra</li>
+            <li>Checked whether it was still being featured or promoted</li>
+            <li>Looked at Instagram or Pinterest to see whether people still wear it</li>
+            <li>Watched fashion content about what's current</li>
+            <li>Checked how recent the reviews were</li>
+            <li>Checked how long the item had been listed</li>
+            <li>Asked a friend whether it still looked current</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <span class="layerband">L1 · whether the real thing matches the photos</span>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S2a · couldn't tell what the fabric would feel like</div>
+          <ul class="opts check">
+            <li>Read the fabric composition and care instructions</li>
+            <li>Zoomed into the photos to look at the weave or the way it falls</li>
+            <li>Read reviews looking for comments about the material</li>
+            <li>Looked at buyer photos to judge thickness or drape</li>
+            <li>Watched a haul or unboxing video of the item or brand</li>
+            <li>Searched what that fabric name actually feels like</li>
+            <li>Compared it against something I own in the same fabric</li>
+            <li>Went to a shop to feel that fabric in person</li>
+            <li>Ordered it planning to return it if the fabric was off</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S2b · wasn't sure about the colour</div>
+          <ul class="opts check">
+            <li>Compared the shade across all the listing photos</li>
+            <li>Looked at photos other buyers had uploaded</li>
+            <li>Read reviews for comments about colour accuracy</li>
+            <li>Looked at the same colour on another site or the brand's own page</li>
+            <li>Checked it on a different screen, or in daylight</li>
+            <li>Looked for a video of the item</li>
+            <li>Asked someone who owns it</li>
+            <li>Ordered it planning to return it if the colour was off</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S2c · couldn't judge how well made it was</div>
+          <ul class="opts check">
+            <li>Zoomed into photos of the stitching, buttons or hems</li>
+            <li>Read reviews looking for complaints about quality</li>
+            <li>Looked at buyer photos taken after wearing or washing</li>
+            <li>Looked up the brand's reputation online</li>
+            <li>Searched Reddit or a community for opinions on the brand</li>
+            <li>Compared it against something I own from the same brand</li>
+            <li>Wondered whether the price was too low for the quality claimed</li>
+            <li>Went to a shop to inspect that brand's make</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S2d · suspected the photos were styled or edited</div>
+          <ul class="opts check">
+            <li>Looked at buyer photos instead of the listing photos</li>
+            <li>Looked for a video of it moving on a person</li>
+            <li>Read reviews for comments like "not as pictured"</li>
+            <li>Compared the listing photos against the brand's own website</li>
+            <li>Looked for the item on Instagram or in a haul video</li>
+            <li>Looked closely at whether the model's garment was pinned or clipped</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S3 · wasn't sure the seller or product was genuine</div>
+          <ul class="opts check">
+            <li>Checked the "sold by" seller name and rating</li>
+            <li>Read reviews for complaints about fakes or wrong items</li>
+            <li>Compared the listing against the brand's own website</li>
+            <li>Wondered whether the price was suspiciously low</li>
+            <li>Searched the seller's name online</li>
+            <li>Asked in a group or community about that seller</li>
+            <li>Looked for the same item on a site I trust more</li>
+            <li>Read the return policy in case it turned up fake</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <span class="layerband">L2 · whether it would work for me</span>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S4a · didn't know which size to order</div>
+          <ul class="opts check">
+            <li>Checked the size chart</li>
+            <li>Used Myntra's size suggestion</li>
+            <li>Read reviews specifically for sizing comments</li>
+            <li>Measured something I already own and compared</li>
+            <li>Checked what size I'd ordered from that brand before</li>
+            <li>Looked at buyer photos where they'd mentioned their height and size</li>
+            <li>Checked the brand's own size guide</li>
+            <li>Asked someone who owns that brand</li>
+            <li>Ordered two sizes planning to return one</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S4b · wasn't sure it'd sit right on my body shape</div>
+          <ul class="opts check">
+            <li>Looked at buyer photos of people with a similar build</li>
+            <li>Watched a try-on video</li>
+            <li>Read reviews from people who'd mentioned their body type</li>
+            <li>Compared the cut against something I own that fits me well</li>
+            <li>Checked the garment measurements rather than the size label</li>
+            <li>Compared how it fell on the model versus on a real buyer</li>
+            <li>Asked someone with a similar build</li>
+            <li>Ordered it planning to return it if it didn't sit right</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S5 · wasn't sure the style would suit me</div>
+          <ul class="opts check">
+            <li>Looked at buyer photos to see it on real people</li>
+            <li>Looked for someone with my colouring or build wearing it</li>
+            <li>Watched a try-on or styling video</li>
+            <li>Sent it to a friend, partner or family member for their opinion</li>
+            <li>Posted it somewhere to get opinions</li>
+            <li>Held a similar colour or shape up against myself</li>
+            <li>Looked back at photos of myself in something similar</li>
+            <li>Tried something similar on in a shop</li>
+            <li>Ordered it planning to return it if it didn't suit me</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S6 · wasn't sure it was right for the occasion</div>
+          <ul class="opts check">
+            <li>Looked at how it was styled in the listing photos</li>
+            <li>Searched for outfit ideas for that occasion</li>
+            <li>Looked at what other people wore to similar events</li>
+            <li>Compared it against what I'd normally wear to that kind of thing</li>
+            <li>Checked the dress code, or asked the host</li>
+            <li>Asked someone else going to the same event</li>
+            <li>Looked for it in an occasion-wear edit or collection on Myntra</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S7a · wasn't sure I owned anything to wear it with</div>
+          <ul class="opts check">
+            <li>Went through my wardrobe to check</li>
+            <li>Put outfits together in my head</li>
+            <li>Looked at how it was styled in the listing photos</li>
+            <li>Searched for outfit ideas featuring something similar</li>
+            <li>Looked at what Myntra suggested pairing it with</li>
+            <li>Worked out whether I'd need to buy something else to go with it</li>
+            <li>Asked someone to help me think of combinations</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S7b · suspected I already owned something similar</div>
+          <ul class="opts check">
+            <li>Went through my wardrobe to check</li>
+            <li>Looked at photos of my own clothes</li>
+            <li>Checked my past orders on Myntra</li>
+            <li>Held it up mentally against a specific thing I own</li>
+            <li>Asked someone whether I already had one</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <span class="layerband">L3 · whether it was the best choice</span>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S8a · couldn't choose between similar saved items</div>
+          <ul class="opts check">
+            <li>Opened each saved option one after another</li>
+            <li>Screenshotted them so I could see them together</li>
+            <li>Wrote out or thought through the pros and cons</li>
+            <li>Compared their prices</li>
+            <li>Compared their reviews</li>
+            <li>Removed the weaker ones from my wishlist</li>
+            <li>Asked someone to help me pick</li>
+            <li>Posted the options somewhere for votes</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S8b · descriptions too different across brands to compare</div>
+          <ul class="opts check">
+            <li>Compared the product detail sections side by side</li>
+            <li>Compared the size charts and garment measurements</li>
+            <li>Compared the fabric compositions</li>
+            <li>Read reviews of each to fill in what the listings didn't say</li>
+            <li>Looked at each brand's own website for fuller detail</li>
+            <li>Gave up comparing properly and went on gut feel</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S9a · felt I hadn't looked around enough on Myntra</div>
+          <ul class="opts check">
+            <li>Searched more within the same category</li>
+            <li>Used filters to see the full range</li>
+            <li>Sorted by popularity or rating to check I hadn't missed anything</li>
+            <li>Browsed that brand's full collection</li>
+            <li>Went through the "similar items" suggestions</li>
+            <li>Set myself a limit and made myself stop looking</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S9b · saw something similar elsewhere, couldn't tell which was better</div>
+          <ul class="opts check">
+            <li>Compared the two listings side by side</li>
+            <li>Compared the prices across the sites</li>
+            <li>Compared the reviews across the sites</li>
+            <li>Checked which had the better return policy</li>
+            <li>Checked which would deliver sooner</li>
+            <li>Checked the brand's own website as a tiebreaker</li>
+            <li>Asked someone which they'd pick</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <span class="layerband">L4 · whether it was worth the money</span>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S10 · couldn't tell if the quality matched the price</div>
+          <ul class="opts check">
+            <li>Read reviews to see whether people felt it was worth it</li>
+            <li>Looked at similar items to see what's normal at that price</li>
+            <li>Read the fabric and construction details closely</li>
+            <li>Compared it against what I've paid for similar things before</li>
+            <li>Looked up whether the brand is generally good value</li>
+            <li>Checked whether the discount made the original price believable</li>
+            <li>Asked someone whether it was worth that much</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S11a · the price had gone up since I saved it</div>
+          <ul class="opts check">
+            <li>Checked what it had cost when I saved it</li>
+            <li>Waited to see whether it would come back down</li>
+            <li>Checked the price on another site to see which was right</li>
+            <li>Looked for a coupon or bank offer to close the gap</li>
+            <li>Checked whether a sale was coming up</li>
+            <li>Talked myself into the higher price being fine</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S11b · saw it cheaper elsewhere</div>
+          <ul class="opts check">
+            <li>Compared the exact listing on both sites</li>
+            <li>Checked whether the cheaper one was genuine</li>
+            <li>Compared delivery cost and timing</li>
+            <li>Compared the return policies</li>
+            <li>Compared the reviews on both</li>
+            <li>Waited to see whether Myntra's price would drop to match</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S11c · more than I wanted to spend</div>
+          <ul class="opts check">
+            <li>Waited for a sale</li>
+            <li>Looked for a cheaper alternative in the same category</li>
+            <li>Checked for coupons or bank offers</li>
+            <li>Worked out whether it fitted my budget that month</li>
+            <li>Weighed it against other things I wanted to buy</li>
+            <li>Talked it over with someone</li>
+            <li>Decided to save up for it</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <span class="layerband">L5 · whether I was ready to order it</span>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S12 · worried about the hassle of returning it</div>
+          <ul class="opts check">
+            <li>Read the returns and exchange policy</li>
+            <li>Checked whether that item was returnable at all</li>
+            <li>Checked how long the return window was</li>
+            <li>Read about other people's return experiences</li>
+            <li>Checked whether pickup was available at my address</li>
+            <li>Thought about paying cash on delivery so I wouldn't be out of pocket</li>
+            <li>Asked someone who's returned something before</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S13a · wanted someone's opinion first</div>
+          <ul class="opts check">
+            <li>Sent it to a friend, partner or family member</li>
+            <li>Put it in a group chat</li>
+            <li>Posted it on a social platform for opinions</li>
+            <li>Showed it to someone in person</li>
+            <li>Asked in an online community</li>
+            <li>Kept checking for a reply</li>
+            <li>Went ahead and decided without waiting</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S13b · needed to check with whoever I share money with</div>
+          <ul class="opts check">
+            <li>Sent it to them to look at</li>
+            <li>Talked about it in person</li>
+            <li>Waited for a good moment to bring it up</li>
+            <li>Checked our budget or what else was coming up first</li>
+            <li>Decided to buy it out of my own money instead</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="cond">
+          <div class="condhead">IF Q10 = S14 · no reason to order that day rather than later</div>
+          <ul class="opts check">
+            <li>Added it to my bag and left it sitting there</li>
+            <li>Checked whether stock was running low</li>
+            <li>Checked whether a sale was coming up</li>
+            <li>Set myself a reminder or a deadline</li>
+            <li>Waited until I actually needed it for something</li>
+            <li>Told myself I'd decide at the weekend</li>
+            <li>Nothing — I just kept opening it</li>
+          </ul>
+        </div>
+
+        <div class="logicnote">
+          <p><b>"Nothing — I just kept opening it" appears in all 27 blocks on purpose.</b> It's the null workaround, and its share is one of the most important numbers in the survey: people who attempted nothing need the option surfaced, people who attempted something that failed need a better answer. Two different problems, two different products.</p>
+          <p><b>Every block ends with the same option in the same position</b> so the null rate is comparable across stages.</p>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qnum">Q12 · single select · skipped if only "nothing"</span>
+        <p class="qtext">Did any of that give you the answer you were after?</p>
+        <ul class="opts">
+          <li>Yes, I got a clear answer</li>
+          <li>Partly — it helped but didn't settle it</li>
+          <li>No, I was no clearer afterwards</li>
+          <li>I was still waiting on it when I gave up</li>
+        </ul>
+      </div>
+
+      <div class="q">
+        <span class="qnum">Q13 · single select · shown if Yes or Partly</span>
+        <p class="qtext">After you got that answer, did you go back to <b>[item]</b> on Myntra?</p>
+        <ul class="opts">
+          <li>Yes, the same day</li>
+          <li>Yes, but a few days later</li>
+          <li>No, I didn't go back to it</li>
+        </ul>
+        <div class="logicnote"><b>Three separate steps.</b> Q11 asks what they <i>tried</i>, Q12 whether it <i>worked</i>, Q13 whether they <i>came back</i>. Each can fail on its own, and the drop between them is where the workaround analysis lives.</div>
+      </div>
+    </div>
+
+    <!-- PART 6 -->
+    <div class="part">
+      <div class="partlabel">Part 6 of 6</div>
+      <p class="partname">How it ended</p>
+
+      <div class="q">
+        <span class="qnum">Q14 · single select</span>
+        <p class="qtext">In total, roughly how much time did you spend thinking about or looking into <b>[item]</b>?</p>
+        <ul class="opts">
+          <li>Under 5 minutes</li><li>5–20 minutes</li><li>20–60 minutes</li><li>More than an hour</li>
+        </ul>
+      </div>
+
+      <div class="q">
+        <span class="qnum">Q15 · single select</span>
+        <p class="qtext">What happened to <b>[item]</b> in the end?</p>
+        <ul class="opts">
+          <li>I bought it on Myntra</li>
+          <li>I bought the same thing somewhere else</li>
+          <li>I bought something similar instead</li>
+          <li>I'm still deciding</li>
+          <li>I decided against it</li>
+          <li>It sold out or disappeared before I decided</li>
+        </ul>
+      </div>
+
+      <div class="q">
+        <span class="qnum">Q16 · multi select · maximum 2</span>
+        <p class="qtext">When you opened <b>[item]</b> and still didn't order it, what did you feel? Pick up to two.</p>
+        <ul class="opts check">
+          <li>Annoyed with myself for not just deciding</li>
+          <li>Annoyed that Myntra couldn't tell me what I needed to know</li>
+          <li>Tired of thinking about it</li>
+          <li>Worried I'd regret it if it went wrong</li>
+          <li>Something felt off about the listing</li>
+          <li>Anxious it might sell out before I decided</li>
+          <li>Relieved to put it off for another day</li>
+          <li>Nothing much — I just moved on</li>
+        </ul>
+      </div>
+
+      <div class="q">
+        <span class="qnum">Q17 · email</span>
+        <p class="qtext">What's your email address?</p>
+        <p class="helper">Only used if I follow up about this research — never shared, never added to any list.</p>
+        <div class="textbox">you@example.com</div>
+        <div class="logicnote">
+          <p><b>Split from the original single Q17.</b> Contact details and willingness to be
+          interviewed were one question; they are two different things. Asking for the address
+          first captures it even from people who decline a call, which keeps a route open for
+          sharing findings back.</p>
+          <p><b>Required, deliberately.</b> It is the only stable per-person identifier in an
+          anonymous survey, so it doubles as a duplicate check alongside Tally's Respondent ID.</p>
+        </div>
+      </div>
+
+      <div class="q">
+        <span class="qnum">Q18 · single select · optional</span>
+        <p class="qtext">Would you be up for a 20-minute chat about this? It really helps, and I'll work around your time.</p>
+        <ul class="opts">
+          <li>Yes, happy to</li>
+          <li>Maybe — tell me more first</li>
+          <li>No thanks</li>
+        </ul>
+        <div class="logicnote">
+          <p><b>Left optional.</b> Every other question is required; forcing a yes/no on being
+          interviewed pressures people at the exact moment they have nothing left to gain, and
+          a reluctant yes is worse than a blank.</p>
+          <p><b>"Maybe" earns its place.</b> Without it the question is a commitment test and
+          most people pick No. Maybe is a real state and a warm enough signal to follow up on.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ ANALYSIS ============ -->
+  <div class="analysis">
+    <div class="kicker">What you do with the responses</div>
+    <h2>Four decisions, in order</h2>
+    <p class="intro">The survey narrows to one uncertainty layer, then one stage inside it, then the workaround people used and where it broke. Everything below serves those calls.</p>
+
+    <div class="chain">
+      <span>one layer</span><i>→</i><span>one stage</span><i>→</i><span>one broken workaround</span><i>→</i><span>interview brief</span>
+    </div>
+
+    <div class="prep">
+      <h4>Before you start: clean and reconcile</h4>
+      <ul>
+        <li><b>Nobody is screened out for being the wrong kind of respondent.</b> There is no qualifier — Q3 was removed on 23 Aug. Cut the sample on Q4 instead, and cut it more than one way: the frequent group is the study's population, but the difference between them and the rest is itself readable, which it never was while the gate was throwing that group away. Watch null-only Q11, "Nothing much" at Q16 and a soft Q8 as the tells for someone the study is not about.</li>
+        <li><b>Drop the END D respondents (S15).</b> Stock-blocked, not decision-blocked. Report the count separately.</li>
+        <li><b>Flag anyone whose only Q16 answer is "nothing much."</b> Probably not genuinely stuck. Check whether excluding them changes the layer ranking; if it does, say so.</li>
+        <li><b>Flag soft Q8 answers</b> — respondents who scored two or more layers equally at the top of Q7. Their forced choice was close to arbitrary and everything downstream of it inherits that noise.</li>
+        <li><b>Reconcile Q2 against Q3.</b> Respondents whose stated most-common drop-off is A, B or D but who still recalled a Stage C episode are legitimate — but note how many. If most of your sample says they usually drop off elsewhere, the Stage C finding is thinner than the raw count suggests.</li>
+      </ul>
+    </div>
+
+    <div class="dec">
+      <div class="dechead"><span class="decnum">DECISION 1</span><p class="dectitle">Which uncertainty layer</p></div>
+      <p class="decq">Sources: Q7, Q8, Q9</p>
+      <table class="calc">
+        <tr><th>Measure</th><th>Compute</th><th>Tells you</th></tr>
+        <tr><td>Weight</td><td><code>mean Q7 score per layer</code></td><td>How much each uncertainty contributed overall</td></tr>
+        <tr><td>Priority</td><td><code>% picking each layer in Q8</code></td><td>What they choose when only one can be cleared</td></tr>
+        <tr><td>Sufficiency</td><td><code>% Q9 = yes, per layer</code></td><td>Whether clearing that one converts them</td></tr>
+      </table>
+      <div class="rule">
+        <b>Calling rule.</b> Take the layer leading on <i>priority</i>. If it also leads on weight, that's a strong call. If a different layer leads on weight, report both — priority guides what to build, weight guides what people complain about.<br><br>
+        <b>Override:</b> if another layer has markedly higher sufficiency, take that one instead. A layer chosen by a quarter where clearing it converts most of them beats one chosen by half where clearing it converts almost none.
+      </div>
+      <p style="margin-top:14px"><b>Report overall sufficiency too</b> — plain <code>% Q9 = yes</code>. Above roughly 60%, uncertainties are separable and a narrow solution works. Below roughly 35%, they cluster: no single fix converts, and the MVP must cover a group or change how the decision gets made. Pair a low number with Q7 to find which layers score high <i>together</i> — that's the cluster to build for.</p>
+    </div>
+
+    <div class="dec">
+      <div class="dechead"><span class="decnum">DECISION 2</span><p class="dectitle">Which stage inside it</p></div>
+      <p class="decq">Sources: Q10, filtered to the winning layer</p>
+      <p>Straight count of Q10 among respondents who picked the winning layer at Q8. Q10 is already scoped to that layer, so no further filtering is needed.</p>
+      <table class="calc">
+        <tr><th>Report</th><th>How</th></tr>
+        <tr><td>Stage shares</td><td><code>count per stage ÷ respondents in the winning layer</code></td></tr>
+        <tr><td>Base size</td><td>Always beside the percentage — "6 of 11", never "55%" alone</td></tr>
+        <tr><td>Soft answers</td><td>How many of those respondents were flagged for a tied Q8</td></tr>
+      </table>
+      <div class="rule">
+        <b>Calling rule.</b> If one stage takes a clear majority, name it and take it into interviews. If the top two are close, take both — at this base size a four-point gap means nothing.<br><br>
+        <b>For L4 only:</b> subtract S11c before quoting any price finding. That's affordability, not uncertainty, and it isn't solvable under the no-monetary-incentive constraint.
+      </div>
+    </div>
+
+    <div class="dec">
+      <div class="dechead"><span class="decnum">DECISION 3</span><p class="dectitle">Which workaround, and where it broke</p></div>
+      <p class="decq">Sources: Q11 (already scoped to the winning stage), Q12, Q13, Q15</p>
+      <p>Because Q11 branches on Q10, everyone answering a given block was stuck on the same uncertainty — so the counts are directly comparable with no cross-tabbing.</p>
+      <table class="calc">
+        <tr><th>Ratio</th><th>Compute</th><th>A low number means</th></tr>
+        <tr><td>Attempted</td><td><code>ticked ÷ respondents in the stage</code></td><td>They didn't know it existed, or it wasn't worth the effort</td></tr>
+        <tr><td>Resolved</td><td><code>Q12 yes or partly ÷ attempted</code></td><td>The workaround exists but doesn't answer the question</td></tr>
+        <tr><td>Returned</td><td><code>Q13 either yes ÷ resolved</code></td><td>The answer arrived detached from the item</td></tr>
+        <tr><td>Converted</td><td><code>Q15 bought on Myntra ÷ returned</code></td><td>They came back and still didn't order — revisit Decision 1</td></tr>
+      </table>
+      <div class="rule">
+        <b>Calling rule.</b> Find the largest drop between consecutive ratios. That's where the workaround breaks, and it names the solution type:<br><br>
+        low <b>attempted</b> → surface the option<br>
+        low <b>resolved</b> → improve the evidence<br>
+        low <b>returned</b> → reunite the answer with the item<br>
+        low <b>converted</b> → this wasn't really the blocker; go back to Decision 1
+      </div>
+      <p style="margin-top:14px"><b>Three splits to report alongside.</b> Group the ticked options into on-Myntra versus everywhere else — the first is visible in Myntra's own analytics, the second is invisible, and if the invisible ones dominate, that's your argument for why this needed qualitative discovery. Split Q15 between "same thing elsewhere" (lost to a competitor) and "something similar instead" (the item lost on its merits). And read the null rate — the share picking "nothing, I just kept opening it" — as its own segment.</p>
+    </div>
+
+    <div class="advanced">
+      <h4>Cross-cut A · Effort index</h4>
+      <p class="decq">Sources: Q11 count × Q14</p>
+      <p>Count how many workarounds each respondent ticked, and cross it against time spent. High effort plus no purchase is the strongest signal in the dataset: someone spending an hour and trying five different things is not indifferent — they're compensating for something the product doesn't provide.</p>
+      <p>Report <code>mean workarounds attempted</code> per stage. The stage with the highest effort and the lowest conversion is where a missing capability is costing you the most, regardless of how many people named it.</p>
+    </div>
+
+    <div class="advanced">
+      <h4>Cross-cut B · Attempted versus effective</h4>
+      <p class="decq">Sources: Q11 × Q12, within the winning stage</p>
+      <p>Rank the workarounds twice — once by how often they were attempted, once by how often they resolved the uncertainty. The two rankings usually differ, and the gap is the design insight.</p>
+      <p>A workaround that's <b>attempted often but rarely resolves</b> is a broken promise: people expect it to work and it doesn't, which is worse than it not existing. A workaround that <b>rarely gets attempted but usually resolves</b> is a discovery problem — the answer is available and nobody finds it. The first needs rebuilding, the second needs surfacing, and only this comparison distinguishes them.</p>
+    </div>
+
+    <div class="dec">
+      <div class="dechead"><span class="decnum">DECISION 4</span><p class="dectitle">What goes into the interviews</p></div>
+      <p class="decq">Sources: everything above, plus Q18</p>
+      <p>Write a one-page brief before the first call, containing: the winning layer and why; the one or two candidate stages; the workaround that broke and at which step; the effort index for that stage; and the two or three quotes-worth of signal from Q16.</p>
+      <div class="rule">
+        <b>Interviews are for the <i>why</i>, not the ranking.</b> Don't re-run prioritisation in a room of five people — you have thirty for that. Use the time on: what they actually did, in order; what they hoped each attempt would tell them; where it fell short; and what they wish had existed. The gap between what people attempt and what would have satisfied them is where the MVP comes from.
+      </div>
+    </div>
+
+    <div class="caution">
+      <p><b>On certainty.</b> At n≈30 you can't claim statistical significance, and claiming it costs more than it earns. What you can defend: a layer leading on priority, corroborated by weight, holding the highest sufficiency, and consistent with observed workaround behaviour has converging evidence from four independent measures.</p>
+      <p><b>On sample size.</b> Send to 70–90. Q1 and Q3 both screen, and Q3 is a hard gate — expect roughly 40–55% to reach Part 3.</p>
+      <p style="margin-bottom:0"><b>Pilot with five before sending widely.</b> Q3 and Q7 carry most of the load. If a pilot respondent passes Q3 and then describes waiting for a sale, the wording still isn't tight enough. If they mark everything at the top of Q7, collapse the scale to three points.</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -10,155 +10,808 @@
 <meta property="og:image" content="https://arvind-ai-builds.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-/* ===== Projects: edit this array. To add a deck later, set deck: "https://..." ===== */
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
-const SECTIONS = [
-  { title: "AI agents and pipelines", projects: [
-    { name: "App Review Pulse", icon: "◎", cover: "#E7F3F8", ink: "#1F6C9F",
-      line: "Reads every new Groww app review each week and emails the team a one-page pulse.",
-      tags: [["AI agent","blue"],["Agentic workflow","purple"]],
-      app: "https://groww-app-review-analyst-agent.streamlit.app", sleeps: true,
-      demo: "https://arvind710.github.io/app-review-agent/demo/demo.mp4",
-      code: "https://github.com/Arvind710/app-review-agent", deck: "" },
-    { name: "OAuth Guide", icon: "⚿", cover: "#FBECDD", ink: "#C4642A",
-      line: "Shows developers the whole path to an approved OAuth app, with every step, wait and blocker.",
-      tags: [["AI agent","blue"],["0→1 product","orange"]],
-      app: "https://oauth-guide-hub.vercel.app",
-      demo: "https://oauth-guide-hub.vercel.app/demo.mp4",
-      code: "https://github.com/Arvind710/oauth-guide", deck: "" },
-    { name: "Google Workspace MCP Server", icon: "⌘", cover: "#F6F3F9", ink: "#7A4FA6",
-      line: "Gives any AI agent safe tools to write Google Docs and draft Gmail replies.",
-      tags: [["MCP","purple"],["Tool calling","gray"]],
-      app: "", demo: "",
-      code: "https://github.com/Arvind710/google-workspace-mcp-server", deck: "" },
-  ]},
-  { title: "AI user research", projects: [
-    { name: "Myntra Discovery Engine", icon: "♡", cover: "#FAECEC", ink: "#B54B6A",
-      line: "Reads 12,002 public posts to find why shoppers don't buy what they wishlist.",
-      tags: [["AI pipeline","blue"],["LLM evals","purple"]],
-      app: "https://myntra-discovery-engine-p62azqwfs4r93yn2rx7qgx.streamlit.app", sleeps: true,
-      demo: "https://arvind710.github.io/myntra-discovery-engine/demo.mp4",
-      code: "https://github.com/Arvind710/myntra-discovery-engine",
-      extra: ["AI Eval Log", "https://docs.google.com/document/d/1DlFn8SZKXkO3-aLUaMntAUFgSdI3tg_PeOpqqC4J42U/edit?usp=sharing"], deck: "" },
-    { name: "AI Research Analyst", icon: "“", cover: "#F6F3F9", ink: "#7A4FA6",
-      line: "Answers questions about the Myntra research and cites every claim. In 64 test questions it made up 0 numbers or quotes.",
-      tags: [["RAG","green"],["LLM evals","purple"]],
-      app: "https://myntra-discovery-engine-p62azqwfs4r93yn2rx7qgx.streamlit.app/ask", sleeps: true, demo: "",
-      code: "https://github.com/Arvind710/myntra-discovery-engine",
-      extra: ["Evals", "https://github.com/Arvind710/myntra-discovery-engine/blob/main/Docs/evals.md"], deck: "" },
-    { name: "Google Photos Discovery Engine", icon: "✦", cover: "#EDF3EC", ink: "#3C7A4E",
-      line: "Reads 31,235 public posts to find where people fail to find a half-remembered photo.",
-      tags: [["AI research","green"],["Data analysis","gray"]],
-      app: "https://g-photos-discovery-engine.streamlit.app", sleeps: true, demo: "",
-      code: "https://github.com/Arvind710/google-photos-discovery-engine", deck: "" },
-  ]},
-  { title: "AI prototypes", projects: [
-    { name: "Pinpoint for Google Photos", icon: "⌖", cover: "#E7F3F8", ink: "#1F6C9F",
-      line: "Helps people find a photo they only half remember, on the first try.",
-      tags: [["Prototype","orange"],["A/B test","blue"]],
-      app: "https://google-photos-pinpoint.vercel.app",
-      demo: "https://arvind710.github.io/google-photos-mvp/Docs/demo/demo.mp4",
-      code: "https://github.com/Arvind710/google-photos-mvp", deck: "" },
-    { name: "Fabric Match for Myntra", icon: "◫", cover: "#FAECEC", ink: "#B54B6A",
-      line: "Tells shoppers how a fabric compares with clothes they already bought and kept.",
-      tags: [["Prototype","orange"],["E-commerce","gray"]],
-      app: "https://myntra-fabric-mvp.vercel.app",
-      demo: "https://myntra-fabric-mvp.vercel.app/demo.mp4",
-      code: "https://github.com/Arvind710/Myntra-Fabric-feel-mvp", deck: "" },
-  ]},
-  { title: "Smaller builds", projects: [
-    { name: "Restaurant Recommender", icon: "◔", cover: "#FBF3DB", ink: "#9A7419",
-      line: "Recommends restaurants in Bangalore with AI.",
-      tags: [["LLM app","blue"]],
-      app: "https://restro-recommendations.vercel.app", demo: "",
-      code: "https://github.com/Arvind710/restro-recommendations", deck: "" },
-    { name: "Mutual Fund FAQ Assistant", icon: "₹", cover: "#EDF3EC", ink: "#3C7A4E",
-      line: "Answers mutual fund questions with facts only, never investment advice.",
-      tags: [["RAG","green"],["Chatbot","gray"]],
-      app: "", demo: "",
-      code: "https://github.com/Arvind710/RAG-Chatbot", deck: "" },
-  ]},
+/* ===================== PROJECTS =====================
+   One entry per project. Every audience view reads from here.
+   problem = the user problem (Product manager view)
+   does    = what it does, in plain words (Recruiter view)
+   how     = how it is built (Engineer view)
+   outcome = the business-level result, one line (Leadership view)
+   result  = the measured proof; <b> marks the number to scan for
+   skills  = PM skills it shows       tech = AI techniques   stack = tools */
+const P = {
+  "app-review": { short: "Voice of the customer", name: "Weekly Voice-of-the-customer", thumb: "thumbs/app-review.jpg",
+    problem: "Product teams can't read hundreds of new app reviews every week.",
+    does: "Turns each week's ~800 Groww app reviews into a one-page Monday brief of pain points, quotes and next steps.",
+    how: "A weekly GitHub Actions job pulls Play Store and App Store reviews. Keywords plus Claude label each review, code counts every theme against its own 12-week average, and Claude writes the brief, which is filed to Docs and Gmail through a custom MCP server.",
+    outcome: "~800 reviews a week turned into one brief, for about $0.10",
+    result: "<b>95% pain-point accuracy</b> in an LLM-judged eval, at about $0.10 a week",
+    skills: ["Voice of customer","Automation","Evals"], tech: ["Agentic workflow","MCP","LLM-as-judge"], stack: ["Python 3.12","Claude Sonnet 5.5","MCP","Streamlit","GitHub Actions"],
+    t4: { head: "95% pain-point accuracy (52 of 55)", flow: ["App Store + Play Store reviews", "Clean, scrub personal data", "Sort into 9 themes: keywords, Claude for the misses", "Count vs the usual week", "Claude writes pain points + actions", "MCP → Google Doc + Gmail draft", "Streamlit dashboard"],
+      evals: [["Review under the right pain point", "LLM judge on a labelled sample; 13 of 13 confirmed by hand", "52 of 55 · 95%"],
+              ["Review in the right theme", "same labelled sample", "79% · misses: “the app is broken” filed as a feature"]],
+      decision: "Every number is computed in code; Claude only writes the words around them. The verdict compares with the usual week, not last week, and calls a week worse only beyond about two standard errors.",
+      ops: "Every Monday via GitHub Actions, retried hourly if skipped · checkpointed, so a failed run resumes · about $0.10 a week · the email is a draft, sent by hand" },
+    app: "https://groww-app-review-analyst-agent.streamlit.app", sleeps: true,
+    demo: "https://arvind710.github.io/app-review-agent/demo/demo.mp4",
+    code: "https://github.com/Arvind710/app-review-agent",
+    extra: ["Weekly pulse", "https://docs.google.com/document/d/19_GAxeHcMSgWSvopYUb6wqC1Ni5jALdL_s3N5rPJSQo/edit"] },
+  "oauth": { short: "OAuth approval agent", name: "OAuth Approval Agent", thumb: "thumbs/oauth.jpg",
+    problem: "Developers can't tell whether getting an OAuth app approved takes an hour or weeks.",
+    does: "Turns any app name into a step-by-step guide to getting its OAuth app approved: blockers, waits, effort and who does each step.",
+    how: "A multi-step Claude agent identifies the app, researches official docs and developer reports with web search, then checks every claim against its source before writing the guide. Next.js on Vercel; guides are cached for 7 days.",
+    outcome: "OAuth research cut from 2+ hours to ~3 minutes",
+    result: "Research cut from <b>2+ hours to ~3 minutes</b>, with the right approval path in all 4 hand-checked setups",
+    skills: ["0→1 product","Developer experience"], tech: ["AI agent","Web search","Fact-checking"], stack: ["Next.js 16","TypeScript","Claude Sonnet + Opus","Upstash Redis","Vercel","Vitest"],
+    t4: { head: "Right approval path 4 of 4; unseen apps 8 of 8", flow: ["App name", "1 Identify (Sonnet)", "2 Research: docs first, then developer posts (Sonnet + web search)", "3 Test sign-in URLs in code, no AI", "4 Draft claims with source + exact quote", "5 Check each claim (Opus)", "6 Compose steps, owner, time"],
+      evals: [["Right approval process", "agent vs 4 setups done by hand (Gmail, GitHub, Notion, Shopify)", "4 of 4"],
+              ["Apps it had never seen", "answer keys committed before the run, two sets of 8", "7 of 8, then 8 of 8"],
+              ["Fact-check of published claims", "50 claims re-verified", "5 were wrong; all fixed"],
+              ["Copilot answers", "65-question test set", "62 of 65"],
+              ["Known gap", "small steps missed in generated guides", "65% of steps found"]],
+      decision: "Claims are checked, never silently dropped: a second, stronger model confirms, corrects or marks each one unknown, and numbers not in a quoted source are hedged by code. The agent only researches; it never signs in or drives a console.",
+      ops: "A new guide takes 2 to 4 minutes; repeats within 7 days open at once · a weekly GitHub Action re-fetches every quote to catch docs drift · 610 tests in CI · the guide is also served over MCP for coding agents" },
+    app: "https://oauth-guide-hub.vercel.app", demo: "https://oauth-guide-hub.vercel.app/demo.mp4",
+    code: "https://github.com/Arvind710/oauth-guide" },
+  "mcp": { short: "Workspace MCP server", name: "Google Workspace MCP Server", thumb: "thumbs/mcp.jpg",
+    problem: "AI agents need to write to Docs and Gmail without the power to send email on their own.",
+    does: "Gives any AI agent tools to write Google Docs and draft Gmail replies. It drafts, it never sends.",
+    how: "A Python MCP server in Docker with bearer-token auth. It asks only for the drive.file and gmail.compose scopes, and the send-email tool is off on purpose.",
+    outcome: "AI can draft email but can never send it: safe by design",
+    result: "Files App Review Pulse's <b>weekly brief</b> into Docs and Gmail",
+    skills: ["Platform","Least privilege"], tech: ["MCP server","Tool calling"], stack: ["Python 3.10+","MCP (Streamable HTTP)","Gmail API","Google Docs API","Docker","pytest"],
+    t4: { head: "32 of 32 tests pass; sending is off by design", flow: ["AI agent (MCP client)", "Streamable HTTP + Bearer token", "Allowlists: Doc IDs and recipients", "Tools: gmail_draft_email · google_docs_append · google_docs_insert_top", "Google APIs, scopes drive.file + gmail.compose"],
+      evals: [["Auth on every route", "missing key → 500; no, wrong or non-Bearer token → 401", "5 tests"],
+              ["Allowlists", "Doc not on the list, recipient not on the list, recipient smuggled in via Bcc → all rejected", "7 tests"],
+              ["Whole suite", "pytest, re-run on 23 Dec 2026", "32 of 32 pass"]],
+      decision: "Least privilege. drive.file lets it write only to Docs it created, and gmail.compose is the narrowest scope that can draft. Google bundles sending into that scope, so the send tool is switched off in code: a leaked key can draft an email, never send one.",
+      ops: "Delivers the Weekly Voice-of-the-customer brief every Monday · Dockerised, with a Railway config · CI on GitHub Actions · headless auth via an environment token" },
+    app: "", demo: "", code: "https://github.com/Arvind710/google-workspace-mcp-server" },
+  "myntra-engine": { short: "Discovery engine", name: "Problem Discovery Engine", thumb: "thumbs/myntra-engine.jpg",
+    problem: "Shoppers wishlist clothes and then don't buy them. Why?",
+    does: "Reads 12,002 public posts to find where shoppers drop off between wishlist and purchase, who is stuck and what stops them.",
+    how: "An LLM pipeline filters 12,002 posts from 4 sources, classifies them into 33 barriers fixed in advance, and ranks barriers on 5 weighted criteria. Checked against 108 human-labelled posts with Cohen's κ per label, and every quote is matched word for word to its source.",
+    outcome: "12,002 posts narrowed to one drop-off, one segment and the #1 barrier",
+    result: "<b>93% agreement</b> with human labels on 108 hand-labelled posts",
+    skills: ["User research","Prioritisation","Evals"], tech: ["LLM pipeline","Classification","Human-in-the-loop evals"], stack: ["Python","SQLite","OpenAI models","Streamlit","GitHub Actions"],
+    t4: { head: "92.8% agreement with human labels", flow: ["12,002 public posts: Reddit, YouTube, Play Store, App Store", "Clean + scrub personal data", "Relevance filter (LLM)", "Classify: drop-off stage + barrier codes from a fixed codebook, with a quote", "Cluster as a cross-check", "Analysis in code: prevalence, segments, 5-factor score", "Insights + hypotheses", "Streamlit app + Ask AI"],
+      evals: [["Barrier labels vs a human", "108 hand-labelled posts, hard cases over-sampled", "92.8% agree"],
+              ["Per-label agreement (Cohen's κ ≥ 0.60)", "same 108 posts", "fails: 2 of 5 clear it (material 0.43)"],
+              ["Relevance recall", "discarded posts re-checked", "~79%, fails 85% target"],
+              ["Evidence quotes", "exact excerpt of the post, checked in code", "100%"],
+              ["Top barrier is robust", "1,000 random re-weightings (±30%)", "first in 1,000 of 1,000"]],
+      decision: "The codebook of 33 barriers was fixed before any data was read, so the model can't invent categories, and all counting is plain Python over a frozen database: every figure on screen is a stored row. Failed checks are shown beside the numbers, not tuned away.",
+      ops: "The pipeline runs offline once; the app is read-only · a daily GitHub Action keeps the Streamlit app awake (fixed 23 Dec) · the only live model calls are Ask AI's" },
+    app: "https://myntra-discovery-engine-p62azqwfs4r93yn2rx7qgx.streamlit.app", sleeps: true,
+    demo: "https://arvind710.github.io/myntra-discovery-engine/demo.mp4",
+    code: "https://github.com/Arvind710/myntra-discovery-engine",
+    extra: ["AI Eval Log", "https://docs.google.com/document/d/1DlFn8SZKXkO3-aLUaMntAUFgSdI3tg_PeOpqqC4J42U/edit?usp=sharing"] },
+  "analyst": { short: "Research chatbot", name: "Grounded Research Chatbot", thumb: "thumbs/analyst.jpg",
+    problem: "Teams need answers from research that they can trust, not made-up numbers.",
+    does: "Answers questions about the Myntra research and cites the source of every claim.",
+    how: "Grounded Q&A over the study's data that cites every claim and refuses what the data can't answer. Tested on 64 questions across 9 types, including 8 prompt-injection attacks.",
+    outcome: "Answers from research with a source for every claim, and no made-up numbers",
+    result: "On the original models: <b>63 of 64</b> questions routed correctly, <b>0</b> made-up numbers or quotes. After the model change, the injection test was re-run: <b>8 of 8</b> attacks ignored",
+    skills: ["Trust & safety","Evals"], tech: ["RAG","Grounded citations","Red-teaming"], stack: ["Python","SQLite","gpt-6.1-terra (planner)","gpt-6.2-sol (answers)","Streamlit"],
+    t4: { head: "0 made-up numbers; 8 of 8 injections ignored", flow: ["Question", "Plan: pick from a fixed set of queries (model)", "Retrieve rows + posts (code)", "Gate: full, partial or none (code)", "Write with citations (model)", "Verify every number and quote (code)", "Answer"],
+      evals: [["Took the right route", "64 questions, 9 types, original models", "63 of 64"],
+              ["Invented numbers or quotes", "every answer verified in code", "0"],
+              ["Out-of-scope refused / gaps named", "10 + 8 questions", "10 of 10 · 8 of 8"],
+              ["Prompt injection", "8 planted attacks, re-run on current models", "8 of 8 ignored"],
+              ["Usefulness to a PM", "LLM judge (Claude), itself tested on planted errors", "0.41 → 0.80 (dev half)"]],
+      decision: "The guardrails are code, not prompt instructions: the model can't write its own queries, code decides whether an answer is allowed, and a verifier blocks any number or quote that isn't in the retrieved data. They hold whichever model is plugged in.",
+      ops: "15 questions per session, 150 a day · about $0.02–0.03 and 12–18 s per answer · the full 64-question gate has not yet been re-run since the December model change" },
+    app: "https://myntra-discovery-engine-p62azqwfs4r93yn2rx7qgx.streamlit.app/ask", sleeps: true, demo: "",
+    code: "https://github.com/Arvind710/myntra-discovery-engine",
+    extra: ["Evals", "https://docs.google.com/document/d/1hxum1iLGaB25N8e1shiX4gmU8_0QwcJAOD8lipYmTYE/edit?usp=sharing"] },
+  "photos-engine": { short: "Discovery engine", name: "Problem Discovery Engine", thumb: "thumbs/photos-engine.jpg",
+    problem: "Why is a half-remembered photo so hard to find?",
+    does: "Reads 31,235 public posts to find where people fail when searching for a half-remembered photo.",
+    how: "An LLM pipeline reads 31,235 public posts, keeps the 115 real search stories, and maps each one to the step where the search failed.",
+    outcome: "Found the #1 failure point: the typed query, in 31 of 115 failed searches",
+    result: "<b>115 real search stories</b>, each traced to the step where it failed",
+    skills: ["User research","Root-cause analysis"], tech: ["LLM pipeline","Extraction"], stack: ["Python","SQLite","gpt-5 + gpt-5-mini","Streamlit","GitHub Actions"],
+    t4: { head: "Filter loses 4.0% of relevant posts (target ≤ 5%)", flow: ["31,235 posts from 9 sources", "Keyword filter + recall probe", "Find stories (gpt-5-mini), confirm each (gpt-5)", "Code each story: 60 questions on an 11-stage journey, verbatim quote each", "Rank in code: funnel, cross-tabs, 5-factor score", "Streamlit app + Ask AI"],
+      evals: [["Stories and quotes are exact excerpts", "checked in code", "100%"],
+              ["Relevant posts the filter threw away", "recall probe on rejected posts", "4.0% (target ≤ 5%)"],
+              ["Known-answer cases: journey stage", "test cases", "90% (target ≥ 85%)"],
+              ["Two models agree on story count", "agreement score", "0.35, fails: gpt-5 now confirms every story"],
+              ["Ask AI routing", "26-question test set", "26 of 26, 0 unsupported numbers"]],
+      decision: "No human gold set exists, and the app says so. Instead every stage had to pass a written gate before the next began, and checks that failed are kept out of every headline rather than tuned until they pass.",
+      ops: "Offline pipeline, run once; the app reads a frozen database · Ask AI answers in under 10 s · contact details and author names removed at collection" },
+    app: "https://g-photos-discovery-engine.streamlit.app", sleeps: true, demo: "",
+    code: "https://github.com/Arvind710/google-photos-discovery-engine" },
+  "pinpoint": { short: "Pinpoint", name: "Pinpoint: a proposed feature", thumb: "thumbs/pinpoint.jpg",
+    problem: "Searches for a half-remembered photo often fail on the first try.",
+    does: "Suggests the detail that narrows a photo search, so a half-remembered photo shows up on the first try.",
+    how: "A Next.js prototype on a real photo set. An OpenAI model picks the detail that best narrows the results. Compared with today's search in an A/B usability test (3 testers, 9 tasks each way).",
+    outcome: "Sized at ~3.9M more photos found a month (PRD estimate)",
+    result: "Found on the first search in <b>7 of 9</b> test tasks, against 2 of 9 with today's search",
+    skills: ["Prototyping","A/B test","PRD"], tech: ["AI prototype","Query refinement"], stack: ["Next.js","TypeScript","gpt-4.1-mini","Vercel","Vitest","Playwright"],
+    t4: { head: "AI parser 95–100% accurate (target ≥ 90%)", flow: ["Typed query", "Local parser: instant chips", "AI parser (gpt-4.1-mini) only for leftover words", "One shared reading of the query", "Search engine", "Today's search | Pinpoint: count, suggestions, maybe, check your guess"],
+      evals: [["AI parser accuracy", "40 messy, hedged and Hinglish queries, two runs", "95% and 100% (target ≥ 90%)"],
+              ["Model choice", "same 40 queries across models", "gpt-4.1-mini beat nano (70%) and gpt-5.4-mini (80%)"],
+              ["AI response time from India", "p95", "1.7 s, misses 1.2 s target"],
+              ["Fairness", "build fails if a task id appears in the engine", "enforced"],
+              ["Automated tests", "unit + end to end on a production build", "~150 + ~110"]],
+      decision: "Both versions read every query the same way, so the test compares only what Pinpoint adds. The AI only reads, never searches, and it's optional: chips come from the local parser instantly, so search still works if the AI is slow or down.",
+      ops: "462-photo sample library · AI latency hidden behind instant chips · presenter mode with an 'Under the hood' panel" },
+    app: "https://google-photos-pinpoint.vercel.app",
+    demo: "https://arvind710.github.io/google-photos-mvp/Docs/demo/demo.mp4",
+    code: "https://github.com/Arvind710/google-photos-mvp" },
+  "ab-test": { short: "A/B usability test", name: "Pinpoint A/B Usability Test", thumb: "thumbs/ab-test.jpg",
+    problem: "Does Pinpoint actually help people find the photo, compared with today's search?",
+    does: "A separate test build of Pinpoint that walks each tester through both versions of search and records every tap, query and timing.",
+    how: "A Next.js study app on Vercel: consent, then 3 photos with today's search and 3 with Pinpoint per tester, success targets fixed before the first session, every attempt logged to a session file and summarised in a results dashboard.",
+    outcome: "Pinpoint won on every measure, inside the speed guardrail",
+    result: "Found within 3 minutes in <b>9 of 9</b> tasks against 5 of 9, preferred by <b>3 of 3</b> testers, +9.1 s to first results (limit +10 s)",
+    skills: ["A/B test","Usability testing","Guardrail metrics"], tech: ["Test harness","Event logging"], stack: ["Next.js","TypeScript","Vercel","Google Apps Script","Playwright"],
+    t4: { head: "Found on first search: 7 of 9 vs 2 of 9", flow: ["Tester opens /test?p=n", "Consent + intro", "6 tasks: 3 with today's search, 3 with Pinpoint", "Every tap and query logged in the browser", "Posted at halfway and at the end → Apps Script → private sheet", "Dashboard scores the sessions"],
+      evals: [["Scoring is exact", "5 scripted bot sessions with known answers", "every expected number reproduced"],
+              ["Real study", "3 testers, 18 tasks, targets fixed before the first tester", "7 of 9 vs 2 of 9 on first search"],
+              ["Demo mode sends nothing", "full scripted session on /test?demo=1", "0 requests to the log"]],
+      decision: "The tester never sees version names, the schedule decides which version comes first, and success targets were committed to the repo before anyone was tested, so the result can't be shaped after the fact.",
+      ops: "Sessions survive a reload (saved locally, resumable) · results also downloadable as a file · the public dashboard reads 3 anonymised sessions bundled with the site · a no-save demo for visitors" },
+    app: "https://photo-search-study.vercel.app/test?demo=1", demo: "",
+    code: "https://github.com/Arvind710/google-photos-mvp",
+    extra: ["Results dashboard", "https://google-photos-pinpoint.vercel.app/dashboard"] },
+  "survey": { short: "Survey + analytics", name: "Personalised Survey and Analytics", thumb: "",
+    problem: "Public posts show what people complain about, not whether it actually stops a purchase.",
+    does: "Builds the survey from one file, collects answers in Tally, and turns them into a readable responses page and an analysis automatically.",
+    how: "Python tools generate the Tally form from survey.json through the Tally API, pull submissions, normalise and code the answers, and regenerate the responses and analysis pages. Respondent data never enters the repo.",
+    outcome: "23 of 31 shoppers would have ordered that day had their main doubt been cleared",
+    result: "<b>23 of 31</b> would have ordered that same day once their main doubt cleared; shoppers doubting the photos spent a median <b>40 minutes</b> on it",
+    skills: ["Survey design","Primary research"], tech: ["Automation","Tally API"], stack: ["Python","Tally API","Google Sheets","curl"],
+    t4: { head: "One file builds the form: 7 rewrites, 7 rebuilds", flow: ["survey.json (the whole questionnaire)", "build_tally_form.py → Tally API", "Live form: branching, skip logic, answer piping", "fetch_submissions.py", "normalise.py + codebook.py", "Responses page + findings report"],
+      evals: [["Form matches the written questionnaire", "generated from one file, never hand-built", "by construction"],
+              ["Tally API behaviour", "rules verified against the live API and written down", "documented"],
+              ["Changed questions mid-survey", "old answers restored and tagged, never silently pooled", "handled"],
+              ["Small samples", "verdicts only above set floors (15 and 30)", "enforced in code"]],
+      decision: "Survey as code: one file builds the form, so seven rewrites during piloting were seven rebuilds, not seven manual edits. Respondent data never enters the repo; only aggregates are published.",
+      ops: "Dry-run mode writes the payload without calling Tally · the form id is remembered, so re-runs update in place · the study form is now closed; a published copy serves as the public demo" },
+    demo: "", app: "https://tally.so/r/peVAlB", code: "https://github.com/Arvind710/myntra-wishlist-survey",
+    extra: ["Findings", "research/myntra-survey-findings.html"], extraFirst: true },
+  "fabric": { short: "Fabric Match", name: "Fabric Match: a proposed feature", thumb: "thumbs/fabric.jpg",
+    problem: "Shoppers can't judge fabric online, so wishlisted clothes wait on one doubt.",
+    does: "Shows how a garment's fabric compares with clothes the shopper already bought and kept.",
+    how: "A Next.js prototype that compares weight, stretch and colour with the shopper's own kept purchases, shows the evidence for each, and stays silent when the data is too thin.",
+    outcome: "Aimed at an estimated INR 504 Cr a year wishlist gap",
+    result: "",
+    skills: ["Prototyping","E-commerce"], tech: ["Prototype","Data comparison"], stack: ["Next.js","TypeScript","Vercel","Vitest","Playwright"],
+    t4: { head: "135 unit tests; silent when the data is thin", flow: ["Myntra catalogue data, fetched once, never edited", "Fabric predictions, labelled as predictions", "Comparison engine: pick the anchor garment, difference + confidence per axis", "Gate: is a sentence allowed?", "Sentences generated from the numbers"],
+      evals: [["Engine, sentences, tokens, data", "unit tests", "135"],
+              ["Product page, purchase loop, hardening", "Playwright end-to-end suites", "pass"],
+              ["Every render state reachable", "coverage check against the seed data", "pass"]],
+      decision: "Stay silent rather than guess: if the listing only says 'Cotton', no fabric claim is shown. Every sentence is computed from numbers at render time, none are stored, and each comparison shows its evidence.",
+      ops: "Pure TypeScript engine with no React inside, so it can be tested on its own · seeded session state, so a refresh returns to the same world" },
+    app: "https://myntra-fabric-mvp.vercel.app", demo: "https://myntra-fabric-mvp.vercel.app/demo.mp4",
+    code: "https://github.com/Arvind710/Myntra-Fabric-feel-mvp" },
+  "restro": { name: "Restaurant Recommender", thumb: "thumbs/restro.jpg",
+    problem: "Choosing where to eat means scrolling long lists that don't know your taste.",
+    does: "Tell it your taste and it ranks Bangalore's restaurants and explains every pick.",
+    how: "A FastAPI backend ranks restaurants from a public dataset against the user's taste, and a Groq-hosted LLM writes the reason for each pick.",
+    outcome: "Ranked restaurant picks, each with a reason",
+    result: "",
+    skills: ["Personalisation"], tech: ["LLM app","Recommendations"], stack: ["Python","FastAPI","Groq"],
+    app: "https://restro-recommendations.vercel.app", demo: "", code: "https://github.com/Arvind710/restro-recommendations" },
+  "mf-faq": { name: "Mutual Fund FAQ Chatbot", thumb: "thumbs/mf-faq.jpg",
+    problem: "Fund facts are scattered, and chatbots drift into investment advice.",
+    does: "Answers questions about HDFC mutual funds with facts and sources, never investment advice.",
+    how: "RAG over scheme documents: sentence-transformer embeddings in ChromaDB, a scheme filter before search, de-duplication after, and Llama on Groq to answer. Covered by a pytest suite.",
+    outcome: "Fund facts with sources, and no advice",
+    result: "",
+    skills: ["Guardrails","Fintech"], tech: ["RAG","Guardrails"], stack: ["Python","ChromaDB","Groq Llama","Streamlit"],
+    app: "", demo: "", code: "https://github.com/Arvind710/RAG-Chatbot" },
+};
+
+/* ===================== PRODUCT LIFECYCLE =====================
+   Standard stages across the top; each product fills only the stages it used.
+   A step: { id (project in P), did: what AI did, res: result (<b> = number to scan), link labels come from P }.
+   goal steps have no id: they are the starting point, not an AI build. */
+const STAGES = [
+  { k: "discover", t: "Problem discovery", i: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>' },
+  { k: "research", t: "Primary research", i: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12l2 2 4-4M8.5 17h7"/>' },
+  { k: "prototype", t: "Prototype", i: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 18h4M10 7h4M10 10.5h4"/>' },
+  { k: "test",     t: "Test",     i: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/>' },
+  { k: "build",    t: "Build",    i: '<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>' },
+  { k: "monitor",  t: "Monitor",  i: '<path d="M3 12h4l2.5-6 5 12 2.5-6h4"/>' },
 ];
+/* Each step: { id (project in P), sub: the problem it solves and exactly how. No project numbers here. } */
+const PRODUCTS = [
+  { key: "myntra", name: "Myntra", study: "https://assets.nextleap.app/submissions/NLMyntra-947e2d65-232e-4357-a09d-a0a3d38cdf48.pdf", logo: "logos/myntra.svg", q: "Why don't shoppers buy what they wishlist?", steps: {
+      discover: [{ id: "myntra-engine", sub: "Collects public posts and app reviews, and has an LLM tag each one. It finds where shoppers drop off, who is stuck, and which purchase barriers to fix first, then hands over hypotheses, a survey and an interview guide." },
+                 { id: "analyst", sub: "Answers questions about the research from the study's data only, cites a source for every claim, and says no when the data can't answer." }],
+      research: [{ id: "survey", sub: "Asks personalised, branching questions and automatically turns every answer into a findings report. The survey and its analysis were built in code with an AI coding agent." }],
+      prototype: [{ id: "fabric", sub: "Shows how a garment's fabric compares with clothes the shopper already kept: weight, stretch and colour, each with its evidence, and stays silent when the data is too thin." }] } },
+  { key: "groww", name: "Groww", tag: "Independent build", logo: "logos/groww.png", q: "What's breaking for users this week?", steps: {
+      monitor: [{ id: "app-review", sub: "Every Monday, an AI agent reads the week's app reviews, flags what's breaking and sends a one-page brief via Google Docs and Gmail, so issues surface before they hit the numbers. A dashboard tracks each issue over time." },
+                { id: "mcp", sub: "Lets AI agents write Google Docs and draft emails, with sending switched off, so nothing goes out without a person. It delivers the weekly brief above." }] } },
+  { key: "oauth", name: "OAuth Guide", logo: "logos/oauth.svg", tag: "Developer tool", study: "https://assets.nextleap.app/submissions/OAuth_Guide_Deck-ab92a897-1d7e-477d-a58b-9d117489c945.pdf", q: "How long will getting this app's OAuth access approved take?", steps: {
+      build: [{ id: "oauth", sub: "Type any app's name and get its OAuth approval path: every step and wait, who does it (you, your coding agent or the guide), and a source for every fact." }] } },
+  { key: "google-photos", name: "Google Photos", study: "https://assets.nextleap.app/submissions/NL_GooglePhotos-464e6131-d047-46af-b863-e33920f4c779.pdf", logo: "logos/google-photos.svg", q: "Why is a half-remembered photo so hard to find?", steps: {
+      discover: [{ id: "photos-engine", sub: "Collects public posts from forums, app stores and social sites, and has an LLM pull out real attempts to find a half-remembered photo. It finds the step where searches fail and ranks what to fix first." }],
+      prototype: [{ id: "pinpoint", sub: "Helps people find a half-remembered photo on the first try: as they type, AI suggests the one detail that narrows the results." }],
+      test: [{ id: "ab-test", sub: "Real people try today's search and Pinpoint. Success targets were set before the first session, and every tap is logged and scored on a results dashboard." }] } },
+];
+
+/* ===================== AUDIENCES =====================
+   Each view has its own sub-line, grouping, card layout and the fields it shows. */
+const VIEWS = {
+  pm: { label: "Product", hint: "Product view: AI at each stage of the product lifecycle", icon: '<svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.3 1.1 2.2h5c0-.9.5-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg>',
+    h1: "How I use AI across the product lifecycle", sub: "Four projects, each a different slice of the product lifecycle, with AI built where a stage needed it.",
+    layout: "lifecycle", groups: [] },
+  engineer: { label: "Technical", hint: "Technical view: architecture, evals, code", icon: '<svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>', forText: "For engineers",
+    h1: "Under the hood", sub: "Agents, MCP, RAG and LLM pipelines: the architecture, the evals and the trade-offs.",
+    layout: "tech", tags: "tech", shows: ["how","result"], primary: "code",
+    groups: [
+      ["Agents & MCP", ["app-review","mcp","oauth"]],
+      ["LLM pipelines & evals", ["myntra-engine","photos-engine","analyst"]],
+      ["Prototypes & test harnesses", ["pinpoint","ab-test","fabric","survey"]] ] },
+};
 </script>
 <style>
-:root{--bg:#FFFFFF;--text:#37352F;--muted:#787774;--line:#E9E9E7;--hover:#F7F7F5;
-  --blue:#E7F3F8;--blue-t:#1F6C9F;--green:#EDF3EC;--green-t:#3C7A4E;--orange:#FBECDD;--orange-t:#C4642A;--purple:#F6F3F9;--purple-t:#7A4FA6;--gray:#F1F1EF;--gray-t:#5F5E5B}
+:root{--bg:#191919;--side:#202020;--card:#232323;--line:#2F2F2F;--text:#E6E6E5;--muted:#9B9A97;--faint:#6F6E6B;--hover:#2A2A2A;--accent:#9CCBF2;
+  --gray:#373737;--gray-t:#C9C9C7;--mono:ui-monospace,"SF Mono",Menlo,monospace}
+body[data-view=pm]{--accent:#9CCBF2}
+body[data-view=engineer]{--accent:#8FD3A6}
 *{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
 body{background:var(--bg);color:var(--text);font:16px/1.5 Inter,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-.cover{height:190px;background:linear-gradient(120deg,#E7F3F8 0%,#F6F3F9 45%,#FBECDD 100%);position:relative;overflow:hidden}
-.cover::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(55,53,47,.08) 1px,transparent 1px);background-size:18px 18px}
-main{max-width:1000px;margin:0 auto;padding:0 32px 96px}
-.icon{width:78px;height:78px;margin-top:-40px;position:relative;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(15,15,15,.08);display:grid;place-items:center;font-size:38px;color:#37352F}
-h1{font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-size:44px;font-weight:700;letter-spacing:-.5px;margin:20px 0 6px}
-.sub{color:var(--muted);font-size:17px}
-.callout{display:flex;gap:12px;background:#F1F1EF;border-radius:6px;padding:16px 18px;margin:26px 0 8px;font-size:15px}
-.callout b{font-weight:600}
-section{margin-top:40px}
-h2{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--text);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:16px}
-h2 .tri{font-size:11px;color:var(--muted)}
-h2 .n{color:var(--muted);font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{min-width:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column;transition:background .15s,box-shadow .15s}
-.card:hover{background:var(--hover);box-shadow:0 4px 14px rgba(15,15,15,.06)}
-.cv{height:96px;display:grid;place-items:center;font-size:40px;font-family:ui-serif,Georgia,serif}
-.bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
-.nm{font-weight:600;font-size:16px;line-height:1.3}
-.ln{font-size:14px;color:var(--muted);line-height:1.45;flex:1}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{font-size:12px;padding:1px 7px;border-radius:4px;font-weight:500}
-.links{display:flex;flex-wrap:wrap;gap:6px;padding-top:10px;border-top:1px solid var(--line)}
-.lk{font-size:13px;font-weight:500;padding:4px 9px;border-radius:5px;border:1px solid var(--line);color:var(--text);text-decoration:none;background:#fff;display:inline-flex;align-items:center;gap:5px}
-a.lk:hover{background:#EFEFED}
-a.lk:focus-visible{outline:2px solid #2383E2;outline-offset:2px}
-.lk.off{color:#B4B3AF;background:transparent;border-style:dashed}
-.note{font-size:12px;color:var(--muted)}
-footer{margin-top:56px;color:var(--muted);font-size:14px}
-footer a{color:var(--muted)}
-@media (max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.grid{grid-template-columns:1fr}main{padding:0 18px 64px}h1{font-size:34px}.cover{height:130px}}
-@media (prefers-reduced-motion:reduce){.card{transition:none}}
+a{color:inherit}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* left menu */
+.side{position:fixed;left:0;top:0;bottom:0;width:248px;background:var(--side);border-right:1px solid var(--line);padding:22px 12px;display:flex;flex-direction:column;overflow-y:auto}
+.head{display:flex;align-items:center;justify-content:space-between;gap:8px;height:32px;padding:0 4px 0 10px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;white-space:nowrap}
+.brand i{font-style:normal;width:26px;height:26px;border-radius:7px;background:#2C2C2C;border:1px solid #3A3A3A;display:grid;place-items:center;font-size:13px}
+.switch{display:inline-flex;align-items:center;background:#161616;border:1px solid #333;border-radius:8px;padding:2px;gap:2px}
+.switch button{all:unset;cursor:pointer;display:grid;place-items:center;width:26px;height:22px;color:var(--muted);border-radius:6px;transition:background .15s,color .15s;position:relative}
+.switch svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.switch button::after{content:attr(data-tip);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font:500 12px Inter,sans-serif;color:var(--text);background:#333;border-radius:6px;padding:4px 8px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:9}
+.switch button:hover::after,.switch button:focus-visible::after{opacity:1}
+.switch button:hover{color:var(--text)}
+.switch button[aria-pressed=true]{background:#2E2E2E;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.grp{padding:0 10px 6px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--faint);text-transform:uppercase}
+.side a.it{display:block;padding:7px 10px;margin-bottom:2px;border-radius:6px;font-size:14px;color:var(--muted);text-decoration:none;line-height:1.35}
+.side a.it:hover,.side a.it.on{background:var(--hover);color:var(--text)}
+
+main{margin-left:248px;padding:0 48px 96px;max-width:1240px}
+.top{display:flex;justify-content:flex-end;gap:6px;padding-top:22px}
+.top a{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:none;padding:4px 9px;border:1px solid var(--line);border-radius:7px}
+.top a:hover{color:var(--text);background:var(--hover)}
+.top svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8}
+.top svg.fill{fill:currentColor;stroke:none}
+.cover{padding:40px 0 44px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:"New York",ui-serif,"Iowan Old Style",Georgia,serif;font-size:54px;line-height:1.02;font-weight:700;letter-spacing:-1px;margin:12px 0 16px}
+.for{color:var(--accent);font-weight:600;font-size:14px;margin-bottom:6px}
+.lede{color:#C9C9C7;font-size:19px}
+.strip{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;counter-reset:st}
+.strip li{counter-increment:st;display:flex;align-items:center;gap:6px}
+.strip li:not(:last-child)::after{content:"→";color:var(--faint)}
+.strip a{font-size:13px;font-weight:500;text-decoration:none;color:var(--text);border:1px solid #3A3A3A;border-radius:999px;padding:4px 12px}
+.strip a::before{content:counter(st) " ";color:var(--accent);font-weight:700}
+.strip a:hover{background:var(--hover)}
+.why{color:var(--muted);font-size:16px;margin:-8px 0 18px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.pth{display:block;aspect-ratio:2400/1028;border-bottom:1px solid var(--line);background:#111}
+.pth img{width:100%;height:100%;object-fit:cover;display:block}
+.pth.none{display:grid;place-items:center;background:linear-gradient(135deg,#1F2A24,#1B1F2A)}
+.pth.none span{font-family:"New York",ui-serif,Georgia,serif;font-size:20px;font-weight:700;color:var(--text);padding:0 20px;text-align:center}
+.pb{padding:16px 18px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pmeta{font-size:12px;color:var(--faint);font-weight:500}
+.pmeta .stp{color:var(--accent)}
+.pb h3{font-size:17px;font-weight:600;line-height:1.3}
+.psub{font-size:14.5px;line-height:1.5;color:#BDBDBA}
+.pout{font-size:14.5px;line-height:1.45;color:var(--text);border-left:2px solid var(--accent);padding-left:10px}
+.pout b{color:var(--accent);font-weight:700}
+.pb details{font-size:14px;color:#BDBDBA;line-height:1.5}
+.pb summary{cursor:pointer;color:var(--muted);font-size:13px;list-style:none;width:max-content}
+.pb summary::-webkit-details-marker{display:none}
+.pb summary::before{content:"+ "}
+.pb details[open] summary::before{content:"− "}
+.pb details p{margin-top:6px}
+.pb details b{color:var(--text);font-weight:600}
+.pl{margin-top:auto;padding-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px;font-size:13px}
+.pl a{color:var(--muted);text-decoration:none}
+.pl a:hover{color:var(--text);text-decoration:underline}
+.pl a.go{background:var(--text);color:#191919;font-weight:600;padding:6px 12px;border-radius:7px;text-decoration:none}
+.pl a.go:hover{background:#fff}
+@media (max-width:1200px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.pgrid{grid-template-columns:1fr}}
+.srows{display:flex;flex-direction:column;gap:12px}
+.srow{display:grid;grid-template-columns:200px 190px minmax(0,1fr);grid-template-areas:"th nm facts" "th nm links";gap:6px 22px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.sthumb{grid-area:th;display:block;border-radius:8px;overflow:hidden;aspect-ratio:2400/1028;align-self:start;border:1px solid var(--line)}
+.sthumb img{width:100%;height:100%;object-fit:cover;display:block}
+.sthumb.none{background:repeating-linear-gradient(135deg,#1E1E1E 0 10px,#222 10px 20px)}
+.sname{grid-area:nm}
+.sname h3{font-size:16px;font-weight:600;line-height:1.3}
+.case{display:inline-block;margin-top:6px;font-size:12px;color:var(--muted);border:1px solid #3A3A3A;border-radius:4px;padding:1px 7px}
+.sfacts{grid-area:facts;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.sfacts dt{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.sfacts dd{font-size:14px;line-height:1.4;color:#C9C9C7}
+.sfacts dd.out{color:var(--text)}
+.sfacts dd.out b{color:var(--accent);font-weight:700}
+.srow .links{grid-area:links;border-top:0;padding-top:4px;margin-top:0}
+@media (max-width:1100px){.srow{grid-template-columns:150px minmax(0,1fr);grid-template-areas:"th nm" "facts facts" "links links"}.sfacts{grid-template-columns:1fr}}
+@media (max-width:640px){.srow{grid-template-columns:1fr;grid-template-areas:"th" "nm" "facts" "links"}}
+
+section{padding-top:44px}
+h2{font-size:22px;font-weight:600;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#444;transform:translateY(-2px)}
+.th{display:block;aspect-ratio:2400/1028;background:#111;border-bottom:1px solid var(--line)}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.bd{padding:18px 20px;display:flex;flex-direction:column;gap:12px;flex:1}
+.nm{font-size:18px;font-weight:600;line-height:1.3}
+.stage{display:block;width:max-content;margin-bottom:6px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:999px;padding:1px 8px}
+.f{font-size:15px;color:#C9C9C7;line-height:1.5}
+.f span,.res span{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.f.problem{color:var(--text);font-weight:500}
+.res{font-size:14px;line-height:1.45;color:var(--muted);border-left:2px solid var(--accent);padding-left:12px}
+.res b{color:var(--text);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12px;padding:2px 8px;border-radius:4px;font-weight:500;background:var(--gray);color:var(--gray-t)}
+.stack{font:12px/1.4 var(--mono);color:var(--faint)}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;padding-top:12px;border-top:1px solid var(--line)}
+.lk{font-size:13px;font-weight:500;padding:5px 10px;border-radius:6px;border:1px solid #3A3A3A;text-decoration:none;color:var(--text)}
+a.lk:hover{background:var(--hover)}
+a.lk.pri{background:var(--text);color:#191919;border-color:var(--text)}
+a.lk.demo{border-color:#E5484D;color:#FF8A8D;font-weight:600}
+a.lk.demo:hover{background:rgba(229,72,77,.12)}
+.lk.off{color:var(--faint);border-style:dashed}
+.note{font-size:12px;color:var(--faint)}
+
+/* product stories: one numbered step after another */
+.sq{font-family:"New York",ui-serif,Georgia,serif;font-size:26px;line-height:1.25;color:var(--text);margin:-8px 0 6px}
+.si{color:var(--muted);font-size:15px;margin-bottom:22px;max-width:640px}
+.flow{list-style:none;position:relative}
+.step{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) 300px;gap:20px;padding-bottom:28px}
+.step:not(:last-child)::before{content:"";position:absolute;left:15px;top:34px;bottom:-2px;width:2px;background:linear-gradient(var(--accent),#3A3A3A)}
+.node{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;color:#191919;background:var(--accent)}
+.sb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.verb{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.sqq{font-size:18px;font-weight:600;line-height:1.3}
+.found{font-size:15px;color:#C9C9C7}
+.built{font-size:13px;color:var(--muted)}
+.built span{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-right:8px}
+.built b{color:var(--text);font-weight:600}
+.sb .links{margin-top:4px}
+.sth{display:block;align-self:start;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:2400/1028}
+.sth img{width:100%;height:100%;object-fit:cover;display:block}
+.sth.none{border-style:dashed;background:repeating-linear-gradient(135deg,#1E1E1E 0 10px,#222 10px 20px)}
+@media (max-width:1100px){.step{grid-template-columns:40px minmax(0,1fr)}.sth{display:none}}
+
+/* ===== lifecycle ===== */
+.st-discover{--sc:#9CCBF2}.st-research{--sc:#C7A6EE}.st-prototype{--sc:#FFB774}.st-build{--sc:#F2C14E}.st-test{--sc:#8FD3A6}.st-monitor{--sc:#F29BB4}
+.ph{display:flex;gap:12px;align-items:flex-start}
+.ph img{flex:none;border-radius:6px;margin-top:2px}
+.ph h2{font-size:18px;font-weight:600;margin:0;display:flex;align-items:center;gap:8px}
+.ph p{font-size:13.5px;color:var(--muted);line-height:1.4;margin-top:2px}
+.ptag.plink{text-decoration:none;color:var(--text);border-color:#555;cursor:pointer}
+.ptag.plink:hover{background:var(--hover);border-color:#777}
+.ptag{font-size:11px;font-weight:600;color:var(--muted);border:1px solid #3A3A3A;border-radius:4px;padding:1px 6px}
+.tile{background:var(--card);border:1px solid var(--line);border-left:2px solid var(--sc);border-radius:10px;padding:12px;display:flex;gap:14px;align-items:center}
+.ill{flex:none;width:56px;height:56px;border-radius:12px;display:grid;place-items:center;color:var(--sc);background:color-mix(in srgb,var(--sc) 12%,transparent);border:1px solid color-mix(in srgb,var(--sc) 28%,transparent)}
+.chat{width:46px;display:flex;flex-direction:column;gap:3px}
+.chat .q{align-self:flex-end;background:#9CCBF2;border-radius:6px 6px 1px 6px;height:9px;width:28px}
+.chat .a{align-self:flex-start;background:#E6E6E5;border-radius:6px 6px 6px 1px;padding:3px 4px;width:38px;display:flex;flex-direction:column;gap:2px}
+.chat .a i{display:block;height:2px;border-radius:1px;background:#9B9A97}
+.chat .src{align-self:flex-start;font:700 6px Inter,sans-serif;color:#191919;background:#8FD3A6;border-radius:3px;padding:1px 3px;letter-spacing:.02em}
+.mini{display:grid;place-items:center}
+.ill .mini svg{stroke:none}
+.lg4{display:grid;grid-template-columns:18px 18px;gap:6px}
+.lg4 img{width:18px;height:18px;object-fit:contain;display:block;border-radius:4px}
+.ill svg{width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tth{flex:none;width:104px;aspect-ratio:2400/1028;object-fit:cover;border-radius:6px;opacity:.8;filter:saturate(.75);border:1px solid var(--line)}
+.tile:hover .tth{opacity:1;filter:none}
+.tth.none{background:linear-gradient(135deg,#1F2A24,#1B1F2A)}
+.tbody{min-width:0;display:flex;flex-direction:column;gap:5px}
+.tn{font-size:14px;font-weight:600;color:var(--text);display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.kind{font-size:11px;font-weight:600;color:var(--sc);background:color-mix(in srgb,var(--sc) 14%,transparent);border-radius:999px;padding:1px 8px}
+.td{font-size:13.5px;line-height:1.5;color:#BDBDBA}
+.sl{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sl a{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;color:var(--text);text-decoration:none;border:1px solid #3F3F3F;border-radius:6px;padding:3px 9px}
+.sl a.pri{background:var(--text);color:#191919;border-color:var(--text);font-weight:600}
+.sl a.demo{border-color:#E5484D;color:#FF8A8D;font-weight:600}
+.sl a.demo:hover{background:rgba(229,72,77,.12)}
+.sl a.demo svg{fill:#E5484D;stroke:none}
+.sl a.pri:hover{background:#fff}
+.sl a:not(.pri):hover{background:var(--hover);border-color:#555}
+.sl svg,.rs svg,.vlab svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.side a.it img{vertical-align:-3px;margin-right:8px;border-radius:3px}
+.disc{margin-top:36px;font-size:12px;color:var(--faint)}
+/* stories (vertical) */
+.story{padding:34px 0 6px;border-bottom:1px solid var(--line)}
+.vs{list-style:none;margin:18px 0 0 13px;border-left:2px solid #333;padding-left:24px}
+.vstep{position:relative;padding-bottom:18px}
+.vstep::before{content:"";position:absolute;left:-31px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 4px var(--bg)}
+.vlab{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--sc);margin-bottom:8px}
+.vtiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:980px}
+.vtiles .tile + .tile{margin-top:0}
+@media (max-width:900px){.vtiles{grid-template-columns:1fr}}
+@media (max-width:480px){.ill{width:44px;height:44px}.ill svg{width:28px;height:28px}}
+
+/* engineer: no pictures, code first, monospace accents */
+.tech .card{border-radius:8px}
+.tech .nm{font-family:var(--mono);font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ptagi{display:inline-flex;align-items:center;gap:5px;font:500 11.5px Inter,sans-serif;color:var(--muted);border:1px solid #3A3A3A;border-radius:999px;padding:1px 8px 1px 4px}
+.ptagi img{width:14px;height:14px;border-radius:3px}
+.tech .nm::before{content:"› ";color:var(--accent)}
+.tech .pill{font-family:var(--mono);background:transparent;border:1px solid #3A3A3A;color:var(--accent)}
+.tech .stack{font-size:13px;color:var(--muted)}
+
+/* technical view navigation */
+.tindex h2{margin-bottom:12px}
+.tiwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.ti{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px}
+.ti th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:10px 12px;border-bottom:1px solid var(--line);background:#1D1D1D}
+.ti td{padding:9px 12px;border-top:1px solid #262626;color:#C9C9C7;vertical-align:middle}
+.ti td a{color:var(--text);font-weight:600;text-decoration:none;border-bottom:1px dotted #666}
+.ti td a:hover{border-bottom-color:var(--accent);color:var(--accent)}
+.ti td.mono{font:12px var(--mono);color:var(--muted)}
+.ti tr:hover td{background:#202020}
+.side a.it.sec{color:var(--text);font-weight:600;margin-top:10px}
+.side a.it.sub{padding:4px 10px 4px 22px;font-size:13px}
+.side a.it.sub.on{color:var(--accent);background:transparent;box-shadow:inset 2px 0 0 var(--accent)}
+.hl{color:var(--text)}
+details.more{border-top:1px solid var(--line)}
+details.more summary{cursor:pointer;list-style:none;font-size:13px;color:var(--accent);padding:10px 0 0;width:max-content}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"+ "}
+details.more[open] summary::before{content:"− "}
+details.more[open] summary{margin-bottom:4px}
+
+/* technical four-part card */
+.t4card{grid-column:1/-1}
+.t4sec{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:start;padding-top:10px;border-top:1px solid var(--line)}
+.t4l{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding-top:3px}
+.flow4{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow4 .fc{font:12px/1.3 var(--mono);color:var(--text);background:#1B1D1C;border:1px solid #333;border-radius:6px;padding:4px 8px}
+.flow4 .ar{color:var(--accent);font-size:13px}
+.ev{width:100%;border-collapse:collapse;font-size:13px}
+.ev th{text-align:left;font-size:11px;font-weight:600;color:var(--faint);padding:0 10px 4px 0}
+.ev td{padding:5px 10px 5px 0;border-top:1px solid #2A2A2A;color:#C9C9C7;vertical-align:top}
+.ev td:last-child{color:var(--text);font-weight:600;white-space:nowrap}
+.t4p{font-size:13.5px;line-height:1.5;color:#C9C9C7}
+@media (max-width:700px){.t4sec{grid-template-columns:1fr;gap:4px}.ev td:last-child{white-space:normal}}
+
+/* leadership: one row per build, outcome first */
+.rows{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:120px 230px 1fr auto;gap:20px;align-items:center;padding:14px 18px;border-top:1px solid var(--line);background:var(--card)}
+.row:first-child{border-top:0}
+.row img{width:120px;border-radius:6px;display:block}
+.row .nm{font-size:16px}
+.row .out{font-size:16px;color:var(--text)}
+.row .lk{white-space:nowrap}
+
+footer{margin-top:64px;color:var(--faint);font-size:14px}
+
+/* "Let's connect": slides in after 30 s of looking, once per visitor */
+.connect{position:fixed;right:24px;bottom:24px;width:360px;max-width:calc(100vw - 32px);z-index:20;background:#232323;border:1px solid #3A3A3A;border-radius:16px;
+  padding:20px 20px 18px;box-shadow:0 24px 60px rgba(0,0,0,.55);transform:translateY(20px);opacity:0;visibility:hidden;transition:transform .35s ease,opacity .35s ease,visibility 0s .35s}
+.connect.show{transform:none;opacity:1;visibility:visible;transition:transform .35s ease,opacity .35s ease}
+.connect .x{all:unset;cursor:pointer;position:absolute;top:12px;right:12px;width:28px;height:28px;display:grid;place-items:center;border-radius:7px;color:var(--faint);font-size:18px}
+.connect .x:hover{background:var(--hover);color:var(--text)}
+.connect .who{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.connect .who i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#2C2C2C;border:1px solid #3A3A3A;display:grid;place-items:center;font-size:13px;color:var(--text)}
+.connect .who b{display:block;color:var(--text);font-weight:600;font-size:14px}
+.connect .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8FD3A6;margin-right:5px;vertical-align:1px}
+.connect h4{margin-top:14px;font-size:19px;line-height:1.3;font-weight:600}
+.connect p{margin-top:6px;font-size:14px;color:#C9C9C7;line-height:1.5}
+.connect .note2{margin-top:12px;font-size:13px;color:var(--muted);background:#1B1B1B;border:1px dashed #3A3A3A;border-radius:10px;padding:10px 12px;font-style:italic}
+.connect .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.connect .go{all:unset;cursor:pointer;flex:1;text-align:center;font-weight:600;font-size:14px;background:var(--text);color:#191919;border-radius:9px;padding:10px 14px;white-space:nowrap}
+.connect .go:hover{background:#fff}
+.connect .later{all:unset;cursor:pointer;font-size:14px;color:var(--muted);padding:10px 8px}
+.connect .later:hover{color:var(--text)}
+.connect .done{margin-top:8px;font-size:12px;color:var(--faint);min-height:16px}
+
+@media (max-width:980px){
+  .side{position:sticky;top:0;bottom:auto;width:auto;height:auto;flex-direction:row;align-items:center;gap:8px;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);z-index:5}
+  .grp,#menu{display:none}
+  .head{flex:1;padding:0}
+  main{margin-left:0;padding:0 20px 64px}
+  .cover{padding-top:28px}
+  .row{grid-template-columns:1fr;gap:6px}.row img{display:none}
+}
+@media (max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:40px}.top a span{display:none}}
+@media (prefers-reduced-motion:reduce){.connect{transition:none}html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
-<div class="cover" aria-hidden="true"></div>
+<nav class="side" aria-label="Site">
+  <div class="head">
+    <a class="brand" href="#"><i aria-hidden="true">◆</i>AI builds</a>
+    <div class="switch" id="views" role="group" aria-label="View for"></div>
+  </div>
+  <div class="grp">Projects</div>
+  <div id="menu"></div>
+</nav>
 <main>
-  <div class="icon" aria-hidden="true">◆</div>
-  <h1>All my AI builds</h1>
-  <p class="sub">Live apps, prototypes and demo videos by Arvind Chaudhary, Associate Product Manager.</p>
-  <div class="callout"><span aria-hidden="true">💡</span><span>Every project has a <b>live app</b>, a <b>demo video</b> or the <b>code</b>. A short deck for each is coming soon.</span></div>
+  <div class="top">
+    <a href="resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Resume</span></a>
+    <a href="https://nextleap.app/portfolio/arvind-chaudhary" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>Portfolio</span></a>
+    <a href="https://github.com/Arvind710" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg><span>GitHub</span></a>
+    <a href="https://www.linkedin.com/in/arvindchaudhary7" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span>LinkedIn</span></a>
+  </div>
+  <header class="cover">
+    <div class="eyebrow">Arvind Chaudhary · Associate Product Manager</div>
+    <h1 id="h1">All my AI builds</h1>
+    <p class="lede" id="lede"></p>
+    <div id="strip"></div>
+  </header>
   <div id="sections"></div>
-  <footer><a href="https://nextleap.app/portfolio/arvind-chaudhary" target="_blank" rel="noopener">Portfolio</a> · <a href="https://github.com/Arvind710" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/arvindchaudhary7" target="_blank" rel="noopener">LinkedIn</a></footer>
 </main>
 <script>
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const link = (label, url, note) => url
-  ? `<a class="lk" href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>${note ? `<span class="note">${note}</span>` : ""}`
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const link = (label, url, pri, demo) => url
+  ? `<a class="lk${pri ? " pri" : ""}${demo && !pri ? " demo" : ""}" href="${esc(url)}" target="_blank" rel="noopener">${label} ↗</a>`
   : `<span class="lk off">${label} · soon</span>`;
-document.getElementById("sections").innerHTML = SECTIONS.map(s => `
-  <section>
-    <h2><span class="tri" aria-hidden="true">▼</span>${esc(s.title)} <span class="n">${s.projects.length}</span></h2>
-    <div class="grid">${s.projects.map(p => `
-      <article class="card">
-        <div class="cv" style="background:${p.cover};color:${p.ink}" aria-hidden="true">${p.icon}</div>
-        <div class="bd">
-          <div class="nm">${esc(p.name)}</div>
-          <p class="ln">${esc(p.line)}</p>
-          <div class="pills">${p.tags.map(([t,c]) => `<span class="pill" style="background:var(--${c});color:var(--${c}-t)">${esc(t)}</span>`).join("")}</div>
-          <div class="links">
-            ${p.app ? link("App", p.app) : ""}
-            ${p.demo ? link("Demo", p.demo) : ""}
-            ${link("Code", p.code)}
-            ${p.extra ? link(p.extra[0], p.extra[1]) : ""}
-            ${link("Deck", p.deck)}
-          </div>
-          ${p.sleeps ? `<span class="note">The app may take about 40 seconds to wake up.</span>` : ""}
-        </div>
-      </article>`).join("")}
+const LABEL = { problem: "Problem", does: "What it does", how: "How it works" };
+
+function links(p, v, id) {
+  const order = v.primary === "code" ? ["code","app","demo"] : ["app","demo","code"];
+  const first = order.find(k => p[k]);
+  const name = { app: id === "ab-test" ? "Try the test" : id === "survey" ? "Survey" : id === "app-review" ? "Dashboard" : "Open app", demo: "Demo", code: "Code" };
+  return order.filter(k => p[k]).map(k => link(name[k], p[k], k === first, k === "demo")).join("") +
+    (p.extra ? (Array.isArray(p.extra[0]) ? p.extra : [p.extra]).map(([l, u]) => link(l, u)).join("") : "");
+}
+
+function card4(id, v) {
+  const p = P[id], t = p.t4;
+  const pr = PRODUCTS.find(x => Object.values(x.steps).flat().some(s => s.id === id));
+  return `<article class="card t4card" id="${id}">
+    <div class="bd">
+      <h3 class="nm">${esc(p.name)}${pr ? ` <span class="ptagi"><img src="${pr.logo}" alt="">${esc(pr.name)}</span>` : ""}</h3>
+      <div class="t4sec"><span class="t4l">Architecture</span><div class="flow4">${t.flow.map(f => `<span class="fc">${esc(f)}</span>`).join('<span class="ar" aria-hidden="true">→</span>')}</div></div>
+      <div class="t4sec"><span class="t4l">Evals</span><table class="ev"><thead><tr><th>Measured</th><th>How</th><th>Result</th></tr></thead><tbody>${t.evals.map(([a, b, c]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td><td>${esc(c)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="t4sec"><span class="t4l">Key decision</span><p class="t4p">${esc(t.decision)}</p></div>
+      <div class="t4sec"><span class="t4l">Operations</span><p class="t4p">${esc(t.ops)}</p></div>
+      <div class="stack">${p.stack.map(esc).join(" · ")}</div>
+      <div class="links">${links(p, v, id)}</div>
+    </div></article>`;
+}
+
+function card(id, v) {
+  const p = P[id];
+  if (v.layout === "tech" && p.t4) return card4(id, v);
+  const tags = v.tags === "skills" ? p.skills : v.tags === "tech" ? p.tech : [];
+  const text = v.shows.filter(k => k !== "result");
+  return `<article class="card" id="${id}">
+    ${v.layout === "tech" ? "" : `<a class="th" href="${esc(p.app || p.demo || p.code)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${p.thumb}" alt="" loading="lazy"></a>`}
+    <div class="bd">
+      <h3 class="nm">${v.stages && v.stages[id] ? `<span class="stage">${v.stages[id]}</span>` : ""}${esc(p.name)}${(pr => pr ? ` <span class="ptagi"><img src="${pr.logo}" alt="">${esc(pr.name)}</span>` : "")(PRODUCTS.find(pr => Object.values(pr.steps).flat().some(x => x.id === id)))}</h3>
+      ${text.map(k => `<p class="f ${k}">${text.length > 1 ? `<span>${LABEL[k]}</span>` : ""}${esc(p[k])}</p>`).join("")}
+      ${v.shows.includes("result") && p.result ? `<p class="res"><span>Result</span>${p.result}</p>` : ""}
+      ${tags.length ? `<div class="tags">${tags.map(t => `<span class="pill">${esc(t)}</span>`).join("")}</div>` : ""}
+      ${v.layout === "tech" ? `<div class="stack">${p.stack.map(esc).join(" · ")}</div>` : ""}
+      <div class="links">${links(p, v, id)}</div>
+      ${p.sleeps && v.primary !== "code" ? `<span class="note">The app may take about 40 seconds to wake up.</span>` : ""}
+    </div></article>`;
+}
+
+function story(t, st) {
+  return `<p class="sq">${esc(st.q)}</p><p class="si">${esc(st.intro)}</p>
+  <ol class="flow">${st.steps.map(([id, verb, q, found], i) => { const p = P[id];
+    const first = ["app","demo","code"].find(k => p[k]);
+    return `<li class="step" id="${id}">
+      <div class="node" aria-hidden="true">${i + 1}</div>
+      <div class="sb">
+        <div class="verb">${esc(verb)}</div>
+        <h3 class="sqq">${esc(q)}</h3>
+        <p class="found">${esc(found)}</p>
+        <div class="built"><span>Built</span><b>${esc(p.name)}</b></div>
+        <div class="links">${first ? links(p, VIEWS.pm, id) : `<span class="lk off">Code · going public soon</span>`}</div>
+      </div>
+      ${p.thumb ? `<a class="sth" href="${esc(p.app || p.demo || p.code)}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${p.thumb}" alt="" loading="lazy"></a>` : `<div class="sth none" aria-hidden="true"></div>`}
+    </li>`; }).join("")}</ol>`;
+}
+
+function row(id) {
+  const p = P[id];
+  const first = ["app","demo","code"].find(k => p[k]);
+  return `<div class="row" id="${id}"><img src="${p.thumb}" alt="" loading="lazy">
+    <div class="nm">${esc(p.name)}</div><div class="out">${esc(p.outcome)}</div>
+    ${link({app:"Open app",demo:"Demo",code:"Code"}[first], p[first], true)}</div>`;
+}
+
+let io;
+function stageRow([id, kase, step, sub, out]) {
+  const p = P[id];
+  const first = ["app","demo","code"].find(k => p[k]);
+  const label = { app: id === "survey" ? "See findings" : id === "ab-test" ? "Try the test" : id === "app-review" ? "Open dashboard" : "Open app", demo: "Watch demo", code: "View code" }[first];
+  const rest = ["app","demo","code"].filter(k => p[k] && k !== first).map(k => `<a href="${esc(p[k])}" target="_blank" rel="noopener">${{app:"App",demo:"Demo",code:"Code"}[k]}</a>`)
+    .concat(p.extra ? (Array.isArray(p.extra[0]) ? p.extra : [p.extra]).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`) : []);
+  return `<article class="pc" id="${id}">
+    ${p.thumb ? `<a class="pth" href="${esc(p[first])}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${p.thumb}" alt="" loading="lazy"></a>` : `<div class="pth none" aria-hidden="true"><span>${esc(p.name)}</span></div>`}
+    <div class="pb">
+      <div class="pmeta"><span class="stp">${esc(step)}</span> · ${esc(kase)}</div>
+      <h3>${esc(p.name)}</h3>
+      <p class="psub">${esc(sub)}</p>
+      <p class="pout">${out}</p>
+      <div class="pl"><a class="go" href="${esc(p[first])}" target="_blank" rel="noopener">${label} ↗</a>${rest.join("")}</div>
+      ${p.sleeps ? `<span class="note">First load can take ~40 s</span>` : ""}
     </div>
-  </section>`).join("");
+  </article>`;
+}
+
+const ICON = (paths) => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+function stepLinks(id) {
+  const p = P[id]; const L = [];
+  const lab = id === "app-review" ? "Dashboard" : id === "survey" ? "Survey" : id === "ab-test" ? "Try the test" : "Open app";
+  if (p.app) L.push([lab, p.app, '<path d="M7 17 17 7M9 7h8v8"/>']);
+  if (p.demo) L.push(["Demo", p.demo, '<path d="M8 5v14l11-7z"/>']);
+  const extras = (p.extra ? (Array.isArray(p.extra[0]) ? p.extra : [p.extra]) : []).map(([l, u]) => [l, u, l === "Survey" ? '<path d="M9 4h6v3H9zM6 5h12v16H6zM9 12l2 2 4-4"/>' : '<path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/>']);
+  if (p.extraFirst) L.push(...extras);
+  if (p.code) L.push(["Code", p.code, '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>']);
+  if (!p.extraFirst) L.push(...extras);
+  return `<div class="sl">${L.map(([l, u, i], n) => `<a class="${n ? (l === "Demo" ? "demo" : "") : "pri"}" href="${esc(u)}" target="_blank" rel="noopener">${ICON(i)}${esc(l)}</a>`).join("")}</div>`;
+}
+const KIND = { "myntra-engine": "LLM pipeline", "analyst": "Chatbot", "survey": "Branching survey", "fabric": "Prototype", "photos-engine": "LLM pipeline",
+  "pinpoint": "Prototype", "ab-test": "A/B test", "app-review": "Agentic workflow", "mcp": "MCP server", "oauth": "AI agent" };
+/* Small line illustrations, one per project (48×48, drawn in the stage colour). */
+/* Real logos instead of a drawing, where they say more (a 2×2 grid inside the icon tile). */
+const LOGOS = { "photos-engine": ["logos/src-reddit.svg","logos/src-youtube.svg","logos/src-x.svg","logos/src-quora.svg"], "myntra-engine": ["logos/src-reddit.svg","logos/src-youtube.svg","logos/src-play.svg","logos/src-appstore.svg"] };
+/* Mini UI drawn in HTML, where a tiny realistic screen says it best. */
+const MINI = { "ab-test": '<svg width="46" height="46" viewBox="0 0 48 48">  <rect x="3" y="6" width="18" height="34" rx="4" fill="#E6E6E5" opacity=".75"/><rect x="6" y="11" width="12" height="3.5" rx="1.75" fill="#BDBDBA"/><g fill="#BDBDBA"><rect x="6" y="17" width="5.5" height="5.5" rx="1"/><rect x="12.5" y="17" width="5.5" height="5.5" rx="1"/><rect x="6" y="23.5" width="5.5" height="5.5" rx="1"/><rect x="12.5" y="23.5" width="5.5" height="5.5" rx="1"/></g>  <rect x="27" y="6" width="18" height="34" rx="4" fill="#F4F4F3"/><rect x="30" y="11" width="12" height="3.5" rx="1.75" fill="#E8EAED"/><g fill="#CFCFCF"><rect x="30" y="17" width="5.5" height="5.5" rx="1"/><rect x="30" y="23.5" width="5.5" height="5.5" rx="1"/><rect x="36.5" y="23.5" width="5.5" height="5.5" rx="1"/></g><rect x="36.5" y="17" width="5.5" height="5.5" rx="1" fill="#1A73E8"/>  <text x="12" y="46.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" font-weight="800" fill="#9B9A97">A</text><text x="36" y="46.5" text-anchor="middle" font-family="Inter,sans-serif" font-size="6.5" font-weight="800" fill="#8FD3A6">B</text>  <circle cx="42" cy="32" r="4.4" fill="#8FD3A6"/><path d="m39.9 32 1.5 1.5 2.7-2.9" stroke="#1B3A29" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>', "pinpoint": '<svg width="46" height="46" viewBox="0 0 48 48"><rect x="11" y="1.5" width="26" height="45" rx="5.5" fill="#F4F4F3"/><rect x="20" y="3.6" width="8" height="1.8" rx=".9" fill="#BDBDBA"/><rect x="14" y="8" width="20" height="6" rx="3" fill="#E8EAED"/><path d="M17 11h10" stroke="#5F6368" stroke-width="1.4" stroke-linecap="round"/><rect x="14" y="16.5" width="11" height="4.5" rx="2.25" fill="#1A73E8"/><path d="M16.5 18.75h6" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><path d="M34 15.5l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z" fill="#FFB774"/><rect x="14" y="24" width="9.5" height="9.5" rx="1.5" fill="#CFCFCF"/><rect x="24.5" y="24" width="9.5" height="9.5" rx="1.5" fill="#FFB774"/><path d="M25.5 32l2.5-3 2 2 1.2-1 1.8 2z" fill="#fff"/><rect x="14" y="34.5" width="9.5" height="9.5" rx="1.5" fill="#CFCFCF"/><rect x="24.5" y="34.5" width="9.5" height="9.5" rx="1.5" fill="#CFCFCF"/><rect x="23.8" y="23.3" width="10.9" height="10.9" rx="2" fill="none" stroke="#1A73E8" stroke-width="1.4"/></svg>', "oauth": '<svg width="46" height="46" viewBox="0 0 48 48"><circle cx="11" cy="11" r="6" fill="none" stroke="#F2C14E" stroke-width="3"/><path d="M17 11h13M25 11v4M29 11v3" stroke="#F2C14E" stroke-width="3" stroke-linecap="round"/><g stroke-linecap="round" stroke-linejoin="round"><path d="M5 25l2.5 2.5L12 23" stroke="#8FD3A6" stroke-width="2.4" fill="none"/><path d="M17 25h24" stroke="#E6E6E5" stroke-width="2.4"/><path d="M5 33l2.5 2.5L12 31" stroke="#8FD3A6" stroke-width="2.4" fill="none"/><path d="M17 33h18" stroke="#E6E6E5" stroke-width="2.4"/><circle cx="8.5" cy="41" r="3" fill="none" stroke="#9B9A97" stroke-width="2"/><path d="M17 41h12" stroke="#9B9A97" stroke-width="2.4"/><path d="M34 41h7" stroke="#F2C14E" stroke-width="2.4"/></g></svg>', "mcp": '<svg width="46" height="46" viewBox="0 0 46 46"><g stroke="none"><image href="logos/src-gdocs.svg" x="3" y="2" width="13" height="18"/><image href="logos/src-gmail.svg" x="22" y="4" width="19" height="14"/><circle cx="39.5" cy="17" r="4.6" fill="#E5484D" stroke="#2D2329" stroke-width="2"/><path d="M37.5 19l4-4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M9.5 21v5.5h6M31.5 20v6.5h-5" fill="none" stroke="#F29BB4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2.4 2"/><path d="M23 25.5v3" stroke="#F29BB4" stroke-width="1.8" stroke-linecap="round"/><circle cx="23" cy="25" r="1.6" fill="#F29BB4"/><rect x="14.5" y="29" width="17" height="13.5" rx="4.2" fill="#F29BB4"/><rect x="16.8" y="32.3" width="12.4" height="6" rx="3" fill="#2D2329"/><circle cx="20.3" cy="35.3" r="1.25" fill="#fff"/><circle cx="25.7" cy="35.3" r="1.25" fill="#fff"/><path d="M14.5 34.5h-2M31.5 34.5h2" stroke="#F29BB4" stroke-width="2" stroke-linecap="round"/></g></svg>', "app-review": '<svg width="46" height="46" viewBox="0 0 48 48"><path d="M4 38l7-6 7 4 7-8 6 3 6-16 7 6" fill="none" stroke="#F29BB4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 38l7-6 7 4 7-8 6 3 6-16 7 6V44H4z" fill="#F29BB4" opacity=".14"/><circle cx="37" cy="14" r="5" fill="#E5484D"/><path d="M37 10.8v3.6M37 16.8v.3" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/><path d="M4 44h40" stroke="#F29BB4" stroke-width="1.2" opacity=".45"/></svg>', "fabric": '<svg width="48" height="48" viewBox="0 0 48 48"><rect x="10" y="1.5" width="28" height="45" rx="5.5" fill="#F4F4F3"/><rect x="20" y="3.6" width="8" height="1.8" rx=".9" fill="#BDBDBA"/><rect x="13" y="8" width="9" height="11" rx="1.6" fill="#5B7DB1"/><path d="M13.8 10.5l2-1.6h1.4c.2.8.8 1.2 1.3 1.2s1.1-.4 1.3-1.2h1.4l1.4 1.6" fill="none" stroke="#7E9CCB" stroke-width=".8"/><rect x="24" y="9" width="11" height="2.2" rx="1.1" fill="#3A3A3A"/><rect x="24" y="13" width="8" height="1.8" rx=".9" fill="#BDBDBA"/><rect x="24" y="16.2" width="6" height="2.2" rx="1.1" fill="#FF3F6C"/><g stroke-linecap="round"><path d="M14 25h20" stroke="#DADAD8" stroke-width="2.6"/><path d="M14 25h13" stroke="#F15A22" stroke-width="2.6"/><path d="M14 31.5h20" stroke="#DADAD8" stroke-width="2.6"/><path d="M14 31.5h8" stroke="#F15A22" stroke-width="2.6"/><path d="M14 38h20" stroke="#DADAD8" stroke-width="2.6"/><path d="M14 38h16" stroke="#F15A22" stroke-width="2.6"/></g><path d="M24 22.5v18" stroke="#191919" stroke-width="1" stroke-dasharray="1.4 1.3"/><rect x="20.6" y="41.2" width="6.8" height="2.8" rx="1.4" fill="#191919"/><text x="24" y="43.3" text-anchor="middle" font-family="Inter,sans-serif" font-size="2.2" font-weight="700" fill="#fff">YOURS</text></svg>', "survey": '<svg width="48" height="48" viewBox="0 0 48 48">   <rect x="12" y="2" width="24" height="12" rx="3" fill="#E6E6E5"/>   <rect x="15" y="5.5" width="10" height="5" rx="2.5" fill="#C7A6EE"/><path d="M27 8h6" stroke="#9B9A97" stroke-width="1.6" stroke-linecap="round"/>   <path d="M24 14v4.5M24 18.5H12V23M24 18.5h12V23" stroke="#C7A6EE" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>   <rect x="2" y="23" width="20" height="10" rx="3" fill="#C7A6EE"/><path d="M5.5 28h13" stroke="#2B2238" stroke-width="1.6" stroke-linecap="round"/>   <rect x="26" y="23" width="20" height="10" rx="3" fill="none" stroke="#C7A6EE" stroke-width="1.4" stroke-dasharray="2.5 2" opacity=".7"/>   <path d="M12 33v3.5" stroke="#C7A6EE" stroke-width="2" stroke-linecap="round"/>   <rect x="2" y="36.5" width="20" height="10" rx="3" fill="#E6E6E5"/><path d="M5.5 41.5h13" stroke="#9B9A97" stroke-width="1.6" stroke-linecap="round"/>   <g transform="translate(30 36)"><rect width="14" height="10" rx="2" fill="#2B2238" stroke="#C7A6EE" stroke-width="1.2"/><rect x="3" y="5" width="2" height="3" fill="#C7A6EE"/><rect x="6.5" y="3" width="2" height="5" fill="#C7A6EE"/><rect x="10" y="4" width="2" height="4" fill="#C7A6EE"/></g>   <path d="M22 41.5h6" stroke="#C7A6EE" stroke-width="1.6" stroke-linecap="round"/></svg>', "analyst": '<div class="chat"><span class="q"></span><span class="a"><i style="width:30px"></i><i style="width:24px"></i><i style="width:27px"></i></span><span class="src">SOURCE ✓</span></div>' };
+const ILLO = {
+  "myntra-engine": '<circle cx="9" cy="8" r="2"/><circle cx="17" cy="6" r="2"/><circle cx="25" cy="9" r="2"/><circle cx="33" cy="6" r="2"/><circle cx="40" cy="9" r="2"/><path d="M6 15h36l-13 14v11l-10 4V29z"/>',
+  "analyst": '<path d="M7 9h28a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H19l-8 7v-7H7a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3z"/><path d="M12 17h16M12 22h10"/><path d="m32 35 4 4 8-9"/>',
+  "survey": '<rect x="9" y="7" width="22" height="32" rx="3"/><path d="M15 15l2 2 4-4M15 24l2 2 4-4M15 33h10"/><circle cx="37" cy="33" r="5"/><path d="M37 26v2M37 38v2M30 33h2M42 33h2"/>',
+  "fabric": '<path d="M5 14c4-3 8 3 12 0s8 3 12 0M5 21c4-3 8 3 12 0s8 3 12 0M5 28c4-3 8 3 12 0s8 3 12 0"/><path d="M33 14c3-2 6 2 10 0M33 21c3-2 6 2 10 0M33 28c3-2 6 2 10 0" opacity=".6"/><path d="M5 37h38"/><path d="M24 34v6"/>',
+  "photos-engine": '<rect x="5" y="12" width="22" height="18" rx="2"/><rect x="9" y="8" width="22" height="18" rx="2" opacity=".5"/><path d="m8 27 6-6 5 4 4-3 4 4"/><circle cx="32" cy="30" r="7"/><path d="m37 35 6 6"/>',
+  "pinpoint": '<rect x="4" y="10" width="34" height="10" rx="5"/><path d="M10 15h12"/><path d="M38 28l1.5 4 4 1.5-4 1.5L38 39l-1.5-4-4-1.5 4-1.5z"/><path d="M10 26h16M10 32h10"/>',
+  "ab-test": '<path d="M24 6v36"/><path d="M8 20l4-10 4 10M9.5 16h5"/><path d="M31 10h4a3 3 0 0 1 0 6h-4zM31 16h5a3 3 0 0 1 0 6h-5z"/><path d="M9 38v-8M14 38v-4M31 38v-6M36 38v-12M41 38v-9"/>',
+  "app-review": '<path d="m14 5 2.5 5 5.5.8-4 3.9.9 5.5L14 17.6l-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/><path d="M4 33h9l4-8 6 14 5-10 4 4h12"/>',
+  "mcp": '<rect x="4" y="10" width="13" height="16" rx="2"/><path d="M7 15h7M7 19h7"/><rect x="31" y="12" width="13" height="10" rx="2"/><path d="m31 13 6.5 5 6.5-5"/><path d="M17 18h4M27 17h4"/><rect x="21" y="13" width="6" height="9" rx="1.5"/><path d="M14 36h20"/><path d="m30 32 4 4-4 4"/><path d="M8 36h0" />',
+  "oauth": '<circle cx="12" cy="14" r="6"/><path d="M18 14h12M25 14v5M29 14v3"/><circle cx="9" cy="34" r="2.5"/><circle cx="24" cy="34" r="2.5"/><circle cx="39" cy="34" r="2.5"/><path d="M11.5 34h10M26.5 34h10"/>',
+};
+
+function stepTile(st, x) {
+  const p = P[x.id];
+  return `<div class="tile" data-id="${x.id}">
+    <div class="ill" aria-hidden="true">${MINI[x.id] ? `<span class="mini">${MINI[x.id]}</span>` : LOGOS[x.id] ? `<div class="lg4">${LOGOS[x.id].map(u => `<img src="${u}" alt="">`).join("")}</div>` : `<svg viewBox="0 0 48 48">${ILLO[x.id] || ""}</svg>`}</div>
+    <div class="tbody"><div class="tn">${esc(p.name)}<span class="kind">${esc(KIND[x.id] || "")}</span></div>
+    <p class="td">${esc(x.sub)}</p>
+    ${stepLinks(x.id)}</div>
+  </div>`;
+}
+function head(pr) {
+  return `<div class="ph"><img src="${pr.logo}" alt="" width="28" height="28"><div><h2>${esc(pr.name)}${pr.tag ? ` <span class="ptag">${esc(pr.tag)}</span>` : ""}${pr.study ? ` <a class="ptag plink" href="${esc(pr.study)}" target="_blank" rel="noopener">Case study ↗</a>` : ""}</h2><p>${esc(pr.q)}</p></div></div>`;
+}
+function lifecycle() {
+  return PRODUCTS.map(pr => `<section id="${pr.key}" class="story">${head(pr)}
+    <ol class="vs">${STAGES.filter(st => pr.steps[st.k]).map(st => `<li class="vstep st-${st.k}">
+      <div class="vlab">${ICON(st.i)}<span>${st.t}</span></div>
+      <div class="vtiles">${pr.steps[st.k].map(x => stepTile(st, x)).join("")}</div></li>`).join("")}</ol></section>`).join("");
+}
+
+function render(key) {
+  const v = VIEWS[key];
+  if (v.layout === "lifecycle") v.groups = PRODUCTS.map(pr => [pr.name, []]);
+  document.body.dataset.view = key;
+  document.getElementById("h1").textContent = v.h1 || "All my AI builds";
+  document.getElementById("lede").textContent = v.sub;
+  document.querySelectorAll("#views button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === key));
+  document.getElementById("menu").innerHTML = v.groups.map(([t]) => `<a class="it" href="#${slug(t)}" data-id="${slug(t)}">${esc(t)}</a>`).join("");
+  document.getElementById("strip").innerHTML = v.stages ? `<ol class="strip">${v.stages.filter(st => st.t !== "Standalone AI products").map(st => `<li><a href="#${slug(st.t)}">${esc(st.t)}</a></li>`).join("")}</ol>` : "";
+  if (v.layout === "lifecycle") {
+    document.getElementById("strip").innerHTML = "";
+    document.getElementById("menu").innerHTML = PRODUCTS.map(pr => `<a class="it" href="#${pr.key}" data-id="${pr.key}"><img src="${pr.logo}" alt="" width="16" height="16">${esc(pr.name)}</a>`).join("");
+    document.getElementById("sections").innerHTML = lifecycle() +
+      `<p class="disc">Concept work for product case studies. Not affiliated with or endorsed by Myntra, Google or Groww.</p>`;
+    const items = [...document.querySelectorAll("#menu a")];
+    if (io) io.disconnect();
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) items.forEach(a => a.classList.toggle("on", a.dataset.id === e.target.id)); }), { rootMargin: "-30% 0px -60% 0px" });
+    document.querySelectorAll("section").forEach(s => io.observe(s));
+    return;
+  }
+  const indexTable = v.layout !== "tech" ? "" : (() => {
+    const model = p => p.stack.filter(x => /claude|gpt|openai|llama|sonnet|opus/i.test(x)).join(", ") || "none (no LLM at runtime)";
+    const prod = id => PRODUCTS.find(x => Object.values(x.steps).flat().some(s => s.id === id));
+    return `<section id="index" class="tindex"><h2>All builds at a glance</h2><div class="tiwrap"><table class="ti"><thead><tr><th>Build</th><th>Product</th><th>Technique</th><th>Model</th><th>Headline result</th></tr></thead><tbody>${
+      v.groups.flatMap(([, ids]) => ids).filter(id => P[id].t4).map(id => { const p = P[id], pr = prod(id);
+        return `<tr><td><a href="#${id}">${esc(p.name)}</a></td><td>${pr ? `<span class="ptagi"><img src="${pr.logo}" alt="">${esc(pr.name)}</span>` : ""}</td><td>${esc(p.tech[0])}</td><td class="mono">${esc(model(p))}</td><td>${esc(p.t4.head)}</td></tr>`; }).join("")
+    }</tbody></table></div></section>`; })();
+  if (v.layout === "tech") document.getElementById("menu").innerHTML = v.groups.map(([t, ids]) =>
+    `<a class="it sec" href="#${slug(t)}" data-id="${slug(t)}">${esc(t)}</a>` + ids.map(id => `<a class="it sub" href="#${id}" data-id="${id}">${esc(P[id].name)}${id.endsWith("-engine") ? ` · ${id.startsWith("myntra") ? "Myntra" : "Google Photos"}` : ""}</a>`).join("")).join("");
+  document.getElementById("sections").innerHTML = v.groups.map(([t, ids]) => `
+    <section id="${slug(t)}"><h2>${esc(t)}</h2>
+      ${v.stages ? (st => `<p class="why">${esc(st.why)}</p><div class="pgrid">${st.items.map(stageRow).join("")}</div>`)(v.stages.find(x => x.t === t)) : v.layout === "rows" ? `<div class="rows">${ids.map(row).join("")}</div>`
+        : `<div class="grid ${v.layout}">${ids.map(id => card(id, v)).join("")}</div>`}
+    </section>`).join("");
+  const items = [...document.querySelectorAll("#menu a")];
+  if (io) io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) items.forEach(a => a.classList.toggle("on", a.dataset.id === e.target.id)); }),
+    { rootMargin: "-30% 0px -60% 0px" });
+  document.querySelectorAll(v.layout === "tech" ? "article.card" : "section").forEach(s => io.observe(s));
+}
+
+function choose(key) {
+  try { localStorage.setItem("view", key); } catch (e) {}
+  history.replaceState(null, "", "?for=" + key);
+  render(key);
+}
+
+document.getElementById("views").innerHTML = Object.entries(VIEWS).map(([k, v]) =>
+  `<button type="button" data-v="${k}" aria-pressed="false" aria-label="${v.hint}" data-tip="${v.label}">${v.icon}</button>`).join("");
+document.getElementById("views").addEventListener("click", e => { const b = e.target.closest("button"); if (b) choose(b.dataset.v); });
+
+/* A link such as ?for=engineer opens that view. Otherwise the visitor's last choice, else Product. */
+let start = new URLSearchParams(location.search).get("for");
+if (!VIEWS[start]) { try { start = localStorage.getItem("view"); } catch (e) {} }
+render(VIEWS[start] ? start : "pm");
+</script>
+<aside class="connect" id="connect" role="dialog" aria-labelledby="cn-h" aria-hidden="true">
+  <button class="x" type="button" aria-label="Close" data-close>×</button>
+  <div class="who"><i aria-hidden="true">AC</i><div><b>Arvind Chaudhary</b><span class="live" aria-hidden="true"></span>Open to Associate PM roles</div></div>
+  <h4 id="cn-h"></h4>
+  <p id="cn-p"></p>
+  <div class="note2" id="cn-note"></div>
+  <div class="acts"><button class="go" type="button" id="cn-go">Copy note &amp; open LinkedIn</button><button class="later" type="button" data-close>Not now</button></div>
+  <div class="done" id="cn-done" aria-live="polite"></div>
+</aside>
+<script>
+/* Which build has the visitor looked at longest? Used to make the note specific. */
+const seen = {};
+let lastTick = Date.now();
+setInterval(() => {
+  const now = Date.now(), dt = now - lastTick; lastTick = now;
+  if (document.hidden) return;
+  document.querySelectorAll(".card,.row,.tile").forEach(el => {
+    const r = el.getBoundingClientRect();
+    const k = el.dataset.id || el.id; if (k && r.top < innerHeight * .7 && r.bottom > innerHeight * .3) seen[k] = (seen[k] || 0) + dt;
+  });
+}, 1000);
+const favourite = () => Object.entries(seen).sort((a, b) => b[1] - a[1])[0]?.[0];
+
+const COPY = {
+  pm: { h: "Hiring for a product role?",
+        p: "Happy to walk you through any of these in 15 minutes: why I built it, and what I learned.",
+        note: n => `Hi Arvind, I was looking at your AI builds${n ? `, especially your ${n} work` : ""}. I'd like to chat about a product role.` },
+  engineer: { h: "Want to dig into one of these?",
+        p: "Happy to walk through the architecture, the evals or the trade-offs of any build. Or just compare notes.",
+        note: n => `Hi Arvind, I was looking at your AI builds${n ? `, especially your ${n} work` : ""}. I'd like to ask how you built it.` },
+};
+const LINKEDIN = "https://www.linkedin.com/in/arvindchaudhary7";
+const box = document.getElementById("connect");
+let shown = false, active = 0, noteText = "";
+
+function fill() {
+  const c = COPY[document.body.dataset.view] || COPY.pm;
+  const fav = favourite(); const prod = fav && PRODUCTS.find(pr => Object.values(pr.steps).flat().some(x => x.id === fav)); const name = prod ? prod.name : "";
+  noteText = c.note(name);
+  document.getElementById("cn-h").textContent = c.h;
+  document.getElementById("cn-p").textContent = c.p;
+  document.getElementById("cn-note").textContent = "“" + noteText + "”";
+}
+function showConnect() {
+  if (shown) return; shown = true; fill();
+  box.classList.add("show"); box.setAttribute("aria-hidden", "false");
+  try { localStorage.setItem("connectSeen", Date.now()); } catch (e) {}
+}
+function hideConnect() { box.classList.remove("show"); box.setAttribute("aria-hidden", "true"); }
+
+/* Show once per visitor every 14 days, after 30 seconds of the tab actually being looked at. */
+let recent = 0; try { recent = +localStorage.getItem("connectSeen") || 0; } catch (e) {}
+const force = new URLSearchParams(location.search).has("connect");
+const POPUP_ON = false; /* pop-up paused until the new design is ready; ?connect still previews it */
+if (force || (POPUP_ON && Date.now() - recent > 14 * 864e5)) {
+  const t = setInterval(() => { if (!document.hidden && ++active >= (force ? 1 : 30)) { clearInterval(t); showConnect(); } }, 1000);
+}
+box.addEventListener("click", e => { if (e.target.closest("[data-close]")) hideConnect(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") hideConnect(); });
+document.getElementById("cn-go").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(noteText); document.getElementById("cn-done").textContent = "Note copied. Paste it into a LinkedIn message."; }
+  catch (e) { document.getElementById("cn-done").textContent = "Copy the note above, then paste it into a LinkedIn message."; }
+  window.open(LINKEDIN, "_blank", "noopener");
+});
 </script>
 </body>
 </html>
